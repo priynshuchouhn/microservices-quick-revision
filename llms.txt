@@ -1,0 +1,44 @@
+# Microservices, Kafka & Redis Quick Revision
+
+> Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.
+
+- URL: https://priynshuchouhn.github.io/microservices-quick-revision/
+- Author: Priyanshu Chouhan
+- Free to use, no sign-up. Progress is saved in the visitor's browser.
+
+## Topics
+
+- [From Monolith to Services](https://priynshuchouhn.github.io/microservices-quick-revision/#splitting): When to split, what to split first, and how to do it without stopping.
+- [Borders & Data Ownership](https://priynshuchouhn.github.io/microservices-quick-revision/#borders): Bounded contexts, aggregates, and life without joins.
+- [Sync, Async, REST & gRPC](https://priynshuchouhn.github.io/microservices-quick-revision/#talking): How services talk, and what each choice costs.
+- [Timeouts, Retries & Breakers in Code](https://priynshuchouhn.github.io/microservices-quick-revision/#failures): Build a circuit breaker, and see how retries can kill a system.
+- [Saga: a Working Orchestrator](https://priynshuchouhn.github.io/microservices-quick-revision/#sagacode): Steps, compensation, crashes in the middle and stuck sagas.
+- [Idempotency & Outbox in SQL](https://priynshuchouhn.github.io/microservices-quick-revision/#idempotency): Click twice, pay once. And never lose an event.
+- [Contracts, Security & Tracing](https://priynshuchouhn.github.io/microservices-quick-revision/#running): Release alone, trust nobody, and follow one request everywhere.
+- [Kafka: the Core Ideas](https://priynshuchouhn.github.io/microservices-quick-revision/#kafkacore): A log, not a queue. Topics, partitions, offsets and groups.
+- [Keys, Order & Hot Partitions](https://priynshuchouhn.github.io/microservices-quick-revision/#kafkakeys): Which partition does it go to, and what if one gets too much?
+- [Producer & Consumer Settings](https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaclients): The handful of settings worth knowing by name.
+- [Failures, Retry Topics & Schemas](https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaretry): One bad record must not stop the line.
+- [Retention, Compaction & Sizing](https://priynshuchouhn.github.io/microservices-quick-revision/#kafkasizing): How long, how much, how many partitions, and what lag means.
+- [Connect, Streams & Design Questions](https://priynshuchouhn.github.io/microservices-quick-revision/#kafkatools): What is around Kafka, and the scenarios you may be given.
+- [Redis: Why It Is Fast & Data Types](https://priynshuchouhn.github.io/microservices-quick-revision/#rediscore): One thread, all in memory, and the right type for each job.
+- [Expiry, Eviction & Memory](https://priynshuchouhn.github.io/microservices-quick-revision/#redisexpiry): What happens at the end of a TTL, and when memory is full.
+- [Cache Bugs Interviewers Love](https://priynshuchouhn.github.io/microservices-quick-revision/#rediscache): Stale data, stampedes, hot keys and big keys.
+- [Transactions, Lua & Rate Limits](https://priynshuchouhn.github.io/microservices-quick-revision/#redisatomic): Several commands as one, and a rate limiter that is correct.
+- [Distributed Locks](https://priynshuchouhn.github.io/microservices-quick-revision/#redislock): SET NX, a safe unlock, and why a lock alone is not enough.
+- [Persistence, Replicas & Cluster](https://priynshuchouhn.github.io/microservices-quick-revision/#redisha): RDB, AOF, Sentinel, hash slots and what you can lose.
+- [Pub/Sub, Streams & Production Tips](https://priynshuchouhn.github.io/microservices-quick-revision/#redisops): Messages in Redis, and commands that can stop your site.
+
+## Related pages
+
+- [Operating Systems Quick Revision](https://priynshuchouhn.github.io/os-quick-revision/): Interactive operating systems revision for SDE-1 to SDE-2.
+- [Computer Networks Quick Revision](https://priynshuchouhn.github.io/networks-quick-revision/): Interactive computer networks revision for SDE-1 to SDE-2.
+- [DBMS Quick Revision](https://priynshuchouhn.github.io/dbms-quick-revision/): Interactive DBMS revision for SDE-1 to SDE-2.
+- [HR & Behavioural Quick Revision](https://priynshuchouhn.github.io/hr-quick-revision/): Interactive HR and behavioural interview prep for SDE-1 to SDE-2.
+- [Testing Quick Revision](https://priynshuchouhn.github.io/testing-quick-revision/): Interactive software testing revision for SDE-1 to SDE-2.
+- [Java Quick Revision](https://priynshuchouhn.github.io/java-quick-revision/): Java revision guide: collections, threads, JVM.
+- [Spring Boot Quick Revision](https://priynshuchouhn.github.io/spring-boot-quick-revision/): Spring Boot revision guide with annotations.
+- [HLD Quick Revision](https://priynshuchouhn.github.io/hld-quick-revision/): System design revision guide with design problems.
+- [LLD Quick Revision](https://priynshuchouhn.github.io/lld-quick-revision/): Low-level design guide with worked Java designs.
+- [SQL Quick Revision](https://priynshuchouhn.github.io/sql-quick-revision/): SQL revision guide with runnable queries.
+- [DSA Quick Revision](https://priynshuchouhn.github.io/dsa-quick-revision/): Data structures and algorithms revision guide.

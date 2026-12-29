@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microservices, Kafka &amp; Redis Quick Revision</title>
+<!-- seo:start (search engines, link previews and AI assistants; nothing here is shown on the page) -->
+<meta name="description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.">
+<meta name="author" content="Priyanshu Chouhan">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://priynshuchouhn.github.io/microservices-quick-revision/">
+<meta name="theme-color" content="#1c4fd1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Revision guides by Priyanshu Chouhan">
+<meta property="og:title" content="Microservices, Kafka &amp; Redis Quick Revision">
+<meta property="og:description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.">
+<meta property="og:url" content="https://priynshuchouhn.github.io/microservices-quick-revision/">
+<meta property="og:image" content="https://priynshuchouhn.github.io/microservices-quick-revision/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Microservices, Kafka &amp; Redis Quick Revision: 20 topics, 134 interview Q&amp;As, 28 code samples">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microservices, Kafka &amp; Redis Quick Revision">
+<meta name="twitter:description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.">
+<meta name="twitter:image" content="https://priynshuchouhn.github.io/microservices-quick-revision/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#page","url":"https://priynshuchouhn.github.io/microservices-quick-revision/","name":"Microservices, Kafka & Redis Quick Revision","description":"Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Revision guide","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":["Microservices","Apache Kafka","Redis","Distributed systems","Backend interview preparation"],"teaches":["From Monolith to Services","Borders & Data Ownership","Sync, Async, REST & gRPC","Timeouts, Retries & Breakers in Code","Saga: a Working Orchestrator","Idempotency & Outbox in SQL","Contracts, Security & Tracing","Kafka: the Core Ideas","Keys, Order & Hot Partitions","Producer & Consumer Settings","Failures, Retry Topics & Schemas","Retention, Compaction & Sizing","Connect, Streams & Design Questions","Redis: Why It Is Fast & Data Types","Expiry, Eviction & Memory","Cache Bugs Interviewers Love","Transactions, Lua & Rate Limits","Distributed Locks","Persistence, Replicas & Cluster","Pub/Sub, Streams & Production Tips"],"author":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"publisher":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"dateModified":"2026-12-29","image":"https://priynshuchouhn.github.io/microservices-quick-revision/og.png","mainEntity":{"@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#list"},"relatedLink":["https://priynshuchouhn.github.io/os-quick-revision/","https://priynshuchouhn.github.io/networks-quick-revision/","https://priynshuchouhn.github.io/dbms-quick-revision/","https://priynshuchouhn.github.io/hr-quick-revision/","https://priynshuchouhn.github.io/testing-quick-revision/","https://priynshuchouhn.github.io/java-quick-revision/","https://priynshuchouhn.github.io/spring-boot-quick-revision/","https://priynshuchouhn.github.io/hld-quick-revision/","https://priynshuchouhn.github.io/lld-quick-revision/","https://priynshuchouhn.github.io/sql-quick-revision/","https://priynshuchouhn.github.io/dsa-quick-revision/"],"isPartOf":{"@type":"WebSite","@id":"https://priynshuchouhn.github.io/#site","url":"https://priynshuchouhn.github.io/","name":"Priyanshu Chouhan"}},{"@type":"ItemList","@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#list","name":"Topics","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"name":"From Monolith to Services","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#splitting","description":"When to split, what to split first, and how to do it without stopping."},{"@type":"ListItem","position":2,"name":"Borders & Data Ownership","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#borders","description":"Bounded contexts, aggregates, and life without joins."},{"@type":"ListItem","position":3,"name":"Sync, Async, REST & gRPC","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#talking","description":"How services talk, and what each choice costs."},{"@type":"ListItem","position":4,"name":"Timeouts, Retries & Breakers in Code","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#failures","description":"Build a circuit breaker, and see how retries can kill a system."},{"@type":"ListItem","position":5,"name":"Saga: a Working Orchestrator","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#sagacode","description":"Steps, compensation, crashes in the middle and stuck sagas."},{"@type":"ListItem","position":6,"name":"Idempotency & Outbox in SQL","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#idempotency","description":"Click twice, pay once. And never lose an event."},{"@type":"ListItem","position":7,"name":"Contracts, Security & Tracing","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#running","description":"Release alone, trust nobody, and follow one request everywhere."},{"@type":"ListItem","position":8,"name":"Kafka: the Core Ideas","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkacore","description":"A log, not a queue. Topics, partitions, offsets and groups."},{"@type":"ListItem","position":9,"name":"Keys, Order & Hot Partitions","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkakeys","description":"Which partition does it go to, and what if one gets too much?"},{"@type":"ListItem","position":10,"name":"Producer & Consumer Settings","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaclients","description":"The handful of settings worth knowing by name."},{"@type":"ListItem","position":11,"name":"Failures, Retry Topics & Schemas","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaretry","description":"One bad record must not stop the line."},{"@type":"ListItem","position":12,"name":"Retention, Compaction & Sizing","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkasizing","description":"How long, how much, how many partitions, and what lag means."},{"@type":"ListItem","position":13,"name":"Connect, Streams & Design Questions","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkatools","description":"What is around Kafka, and the scenarios you may be given."},{"@type":"ListItem","position":14,"name":"Redis: Why It Is Fast & Data Types","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#rediscore","description":"One thread, all in memory, and the right type for each job."},{"@type":"ListItem","position":15,"name":"Expiry, Eviction & Memory","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisexpiry","description":"What happens at the end of a TTL, and when memory is full."},{"@type":"ListItem","position":16,"name":"Cache Bugs Interviewers Love","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#rediscache","description":"Stale data, stampedes, hot keys and big keys."},{"@type":"ListItem","position":17,"name":"Transactions, Lua & Rate Limits","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisatomic","description":"Several commands as one, and a rate limiter that is correct."},{"@type":"ListItem","position":18,"name":"Distributed Locks","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redislock","description":"SET NX, a safe unlock, and why a lock alone is not enough."},{"@type":"ListItem","position":19,"name":"Persistence, Replicas & Cluster","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisha","description":"RDB, AOF, Sentinel, hash slots and what you can lose."},{"@type":"ListItem","position":20,"name":"Pub/Sub, Streams & Production Tips","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisops","description":"Messages in Redis, and commands that can stop your site."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://priynshuchouhn.github.io/"},{"@type":"ListItem","position":2,"name":"Microservices, Kafka & Redis Quick Revision","item":"https://priynshuchouhn.github.io/microservices-quick-revision/"}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650;750&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #ffffff; --wash: #eef3fb; --line: #d3dcea; --ink: #14203a; --soft: #52607a;
+    --blue: #1c4fd1; --on-blue: #ffffff; --marker: #ffe14d;
+    --easy: #17704a; --medium: #8a5300; --hard: #b3263a;
+    --L: 45%; --on-c: #ffffff; --h: 222;
+    --shadow: 0 1px 2px rgba(20,32,58,.07), 0 6px 16px rgba(20,32,58,.07);
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --paper: #10182a; --wash: #0b1220; --line: #2e3c59; --ink: #e8edf7; --soft: #a5b2cb;
+    --blue: #8fb2ff; --on-blue: #10182a; --marker: #f5d53c;
+    --easy: #6fd3a3; --medium: #f0bd6a; --hard: #ff95a2;
+    --L: 66%; --on-c: #10182a;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+         background: var(--wash); color: var(--ink); font: 400 14.5px/1.5 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .hue { --c: hsl(var(--h) 62% var(--L)); }
+
+  /* ---------- top bar ---------- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 20px;
+         background: var(--paper); border-bottom: 1px solid var(--line); z-index: 5; }
+  .brand { cursor: pointer; }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+  .brand h1 mark { background: var(--marker); color: #14203a; padding: 0 .2em; border-radius: 3px; }
+  .brand p { margin: 1px 0 0; color: var(--soft); font-size: 12.5px; }
+  .search { position: relative; flex: 1 1 220px; max-width: 340px; }
+  .search input { width: 100%; padding: 9px 34px 9px 14px; border: 1.5px solid var(--line);
+         border-radius: 999px; background: var(--wash); transition: border-color .15s, box-shadow .15s; }
+  .search input:focus { outline: 0; border-color: var(--blue);
+         box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); }
+  .search kbd { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font: 500 11px var(--mono);
+         color: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; pointer-events: none; }
+  .search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+         cursor: pointer; font-weight: 500; white-space: nowrap; text-decoration: none; color: inherit;
+         transition: transform .12s, border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .btn:active { transform: scale(.96); }
+  .btn.primary, .btn.on { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 650; }
+  .btn.icon { width: 38px; padding: 8px 0; text-align: center; }
+  .meters { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .meter { min-width: 118px; font-size: 12px; color: var(--soft); }
+  .meter b { color: var(--ink); font: 700 12px var(--mono); float: right; }
+  .meter i { display: block; clear: both; height: 6px; margin-top: 5px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .meter i::after { content: ""; display: block; height: 100%; width: var(--w, 0%); border-radius: 6px;
+         background: var(--fill, var(--blue)); transition: width .5s cubic-bezier(.2,.8,.3,1); }
+  .best { font: 700 12px var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--wash); white-space: nowrap; }
+
+  /* ---------- layout ---------- */
+  .shell { flex: 1; min-height: 0; display: flex; }
+  #side { flex: none; width: 250px; overflow: auto; padding: 14px 10px 30px; background: var(--paper); border-right: 1px solid var(--line); }
+  #side a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; color: inherit;
+            text-decoration: none; font-weight: 500; }
+  #side a:hover { background: var(--wash); }
+  #side a.on { background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--paper)); font-weight: 650; }
+  #side .no { flex: none; width: 26px; height: 22px; display: grid; place-items: center; border-radius: 7px;
+              font: 700 11px var(--mono); background: var(--c, var(--ink)); color: var(--on-c); }
+  #side a.plain .no { background: var(--wash); color: var(--soft); }
+  #side .tk { margin-left: auto; color: var(--easy); font-weight: 700; visibility: hidden; }
+  #side a.done .tk { visibility: visible; }
+  #side hr { border: 0; border-top: 1px solid var(--line); margin: 8px 6px; }
+  #stage { flex: 1; min-width: 0; overflow: auto; overflow-anchor: none; padding: 22px 28px 80px;
+           background: radial-gradient(circle, var(--line) 1.1px, transparent 1.3px) 0 0 / 22px 22px local, var(--wash); }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .tip { margin: 0 0 16px; color: var(--soft); font-size: 13.5px; }
+  .tip b { color: var(--ink); font-weight: 650; }
+  h2.view { margin: 0 0 4px; font-size: 24px; font-weight: 750; letter-spacing: -.01em; }
+
+  /* ---------- home grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 12px; }
+  .tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 14px 14px 16px;
+          border-radius: 16px; background: var(--c); color: var(--on-c); text-decoration: none; overflow: hidden;
+          box-shadow: var(--shadow); transition: transform .14s, box-shadow .14s; animation: pop .32s cubic-bezier(.2,.8,.3,1) both;
+          animation-delay: calc(var(--i) * 18ms); }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent), var(--shadow); }
+  .tile:active { transform: scale(.98); }
+  .tile .no { font: 700 11px var(--mono); opacity: .75; }
+  .tile .t { font-size: 17px; font-weight: 750; line-height: 1.2; padding-right: 26px; }
+  .tile .gist { font-size: 12.5px; line-height: 1.35; opacity: .9; flex: 1; }
+  .tile .meta { font: 500 11px var(--mono); opacity: .85; }
+  .tile.done { background: color-mix(in srgb, var(--c) 72%, var(--paper)); }
+  .tick { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+          border: 2px solid color-mix(in srgb, var(--on-c) 55%, transparent); background: transparent; color: transparent;
+          cursor: pointer; font: 700 13px/1 var(--sans); transition: transform .15s, background .15s; z-index: 1; }
+  .tick:hover { transform: scale(1.15); color: var(--on-c); }
+  .done > .tick { background: var(--on-c); border-color: var(--on-c); color: var(--c); }
+
+  /* ---------- topic page ---------- */
+  .back { display: none; }
+  .hero { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; padding: 20px 22px;
+          border-radius: 20px; background: var(--c); color: var(--on-c); box-shadow: var(--shadow); }
+  .hero .txt { flex: 1 1 320px; min-width: 0; }
+  .hero .no { font: 700 12px var(--mono); opacity: .8; letter-spacing: .06em; text-transform: uppercase; }
+  .hero h2 { margin: 2px 0 6px; font-size: 30px; font-weight: 750; line-height: 1.1; letter-spacing: -.015em; }
+  .hero p { margin: 0; font-size: 15px; opacity: .95; max-width: 56ch; }
+  .hero .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero .btn { background: color-mix(in srgb, var(--on-c) 14%, transparent); border-color: transparent; color: var(--on-c); font-weight: 650; }
+  .hero .btn:hover { background: color-mix(in srgb, var(--on-c) 24%, transparent); }
+  .hero .btn.is { background: var(--on-c); color: var(--c); }
+  .chips { position: sticky; top: -22px; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+           margin: 12px -6px 0; padding: 8px 6px; background: color-mix(in srgb, var(--wash) 88%, transparent); backdrop-filter: blur(6px); }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+           cursor: pointer; font-size: 13px; font-weight: 500; transition: background .15s, border-color .15s; }
+  .chips button:hover { border-color: var(--c); }
+  .chips button.on { background: var(--c); border-color: var(--c); color: var(--on-c); font-weight: 650; }
+  .sec { margin-top: 12px; padding: 18px 20px 20px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line);
+         scroll-margin-top: 44px; transition: box-shadow .3s; }
+  .sec.flash { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent); }
+  .sec > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; font-weight: 750; }
+  .sec > h3 span { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px;
+         font: 700 11px var(--mono); background: color-mix(in srgb, var(--c) 16%, var(--paper)); color: var(--c); }
+  .sec h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 750; }
+  .sec p { margin: 0 0 10px; }
+  .sec > :last-child, .pat > :last-child { margin-bottom: 0; }
+  .sec ul, .sec ol { margin: 0 0 10px; padding-left: 22px; }
+  .sec li { margin: 3px 0; }
+  .sec li::marker { color: var(--c); font-weight: 700; }
+  .sec code, .hit code { font: 500 .9em var(--mono); padding: 1px 5px; border-radius: 6px; background: var(--wash); border: 1px solid var(--line); }
+  .note { padding: 10px 14px; border-radius: 12px; border-left: 4px solid var(--marker); background: color-mix(in srgb, var(--marker) 16%, var(--paper)); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-radius: 999px;
+         background: var(--wash); border: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+
+  .nav2 { display: flex; gap: 10px; margin-top: 16px; }
+  .nav2 a { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--paper);
+         border: 1.5px solid var(--line); text-decoration: none; color: inherit; font-weight: 650; transition: border-color .15s, transform .12s; }
+  .nav2 a:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .nav2 a small { font: 500 11px var(--mono); color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+  .nav2 a.next { text-align: right; }
+  .credit { margin: 26px 0 0; text-align: center; color: var(--soft); font-size: 12.5px; }
+
+  /* complexity pills */
+  .cx { display: inline-block; font: 700 12px var(--mono); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+        color: var(--k); background: color-mix(in srgb, var(--k) 13%, var(--paper)); transition: filter .25s; }
+  .cx.wrapok { white-space: normal; border-radius: 12px; }
+  .c1 { --k: var(--easy); } .clog { --k: var(--blue); } .cn { --k: var(--soft); } .cnlog { --k: var(--medium); } .cbad { --k: var(--hard); }
+  body.recall .hid { cursor: pointer; }
+  body.recall .hid:not(.shown) { filter: blur(7px); user-select: none; -webkit-user-select: none; }
+  body.recall .hid.shown { animation: reveal .3s; }
+  @keyframes reveal { from { transform: scale(.94); } 60% { transform: scale(1.03); } }
+
+  /* tables */
+  .tbl { overflow-x: auto; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
+       padding: 9px 12px; background: var(--wash); white-space: nowrap; }
+  td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td:first-child { font-weight: 650; }
+  td code { white-space: pre-wrap; word-break: break-word; }
+  tbody tr:hover { background: color-mix(in srgb, var(--c, var(--blue)) 5%, transparent); }
+
+  /* code */
+  .code { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #0d1322; color: #e6ebf5; }
+  .code figcaption { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; background: #161e33;
+        font: 500 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #9fb0d0; }
+  .code figcaption button { margin-left: auto; padding: 3px 10px; border: 1px solid #334164; border-radius: 999px; background: none;
+        color: #cdd8ee; cursor: pointer; font: 500 11px var(--mono); }
+  .code figcaption button:hover { border-color: #8fb2ff; }
+  .code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 500 13px/1.6 var(--mono); tab-size: 4; }
+  .code i, td code i { font-style: normal; } td code { display: inline-block; max-width: 100%; }
+  td code .k { color: var(--blue); } td code .t { color: var(--hard); } td code .n { color: var(--medium); } td code .s { color: var(--easy); } td code .c { color: var(--soft); }
+  .code .k { color: #82aaff; } .code .t { color: #ff8fa3; } .code .n { color: #f7a072; } .code .s { color: #a8dba8; } .code .c { color: #7d8aa5; }
+
+  /* pattern cards + terms */
+  .pat { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--line));
+         background: color-mix(in srgb, var(--c) 5%, var(--paper)); }
+  .pat h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 8px; font-size: 15.5px; }
+  .pat h4 small { font: 500 11.5px var(--mono); padding: 2px 9px; border-radius: 999px; color: var(--c);
+         background: color-mix(in srgb, var(--c) 14%, var(--paper)); }
+  .use { display: flex; gap: 8px; align-items: baseline; }
+  .use b { flex: none; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  dl.terms { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 0; margin: 0 0 10px;
+         border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  dl.terms dt, dl.terms dd { margin: 0; padding: 9px 12px; border-top: 1px solid var(--line); }
+  dl.terms dt { font-weight: 650; background: color-mix(in srgb, var(--c) 7%, var(--paper)); }
+  dl.terms dt:first-of-type, dl.terms dt:first-of-type + dd { border-top: 0; }
+
+  /* interview questions */
+  .qas { display: grid; gap: 8px; }
+  .qa { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .qa summary { display: flex; gap: 10px; padding: 11px 14px; cursor: pointer; font-weight: 650; list-style: none; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::before { content: "+"; flex: none; width: 10px; font: 700 14px/1.5 var(--mono); color: var(--c); }
+  .qa[open] summary::before { content: "–"; }
+  .qa summary:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .sec .qa p { margin: 0; padding: 0 14px 13px 34px; }
+  @media (min-width: 901px) and (max-width: 1480px) { #bigo, #iq { display: none; } }   /* the sidebar has both links */
+  .jump { display: inline-flex; margin: 0 0 16px; }
+  .sec code, .hit code { overflow-wrap: anywhere; }
+  .tile .adv { align-self: flex-start; font: 700 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; opacity: .85; }
+  .g-opts .q-ann, .g-opts .q-set, .g-opts .q-act, .g-opts .q-sec { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: pre-wrap; word-break: break-word; text-align: left; }
+  #side .lbl { margin: 12px 10px 4px; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+
+  /* big-o + search */
+  .filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+  .filter button { padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer;
+         font: 700 12px var(--mono); }
+  .filter button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .sec h3 a { color: inherit; text-decoration: none; }
+  .sec h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .bo td:last-child { text-align: right; white-space: nowrap; }
+  .bo .cx + .cx { margin-left: 6px; }
+  .bo small { font: 500 10.5px var(--mono); color: var(--soft); margin: 0 4px 0 8px; text-transform: uppercase; }
+  .hit { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 16px; border-radius: 14px; cursor: pointer;
+         background: var(--paper); border: 1.5px solid var(--line); transition: border-color .15s, transform .12s; }
+  .hit:hover { border-color: var(--c); transform: translateX(3px); }
+  .hit small { display: block; margin-bottom: 3px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+  mark { background: var(--marker); color: #14203a; border-radius: 3px; padding: 0 1px; }
+
+  /* ---------- quiz + flashcards ---------- */
+  dialog { border: 0; padding: 0; border-radius: 22px; background: var(--paper); color: var(--ink);
+           width: min(540px, calc(100vw - 28px)); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(10,16,30,.55); backdrop-filter: blur(4px); }
+  dialog[open] { animation: rise .3s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  .g-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
+  .g-head select { flex: 1; min-width: 0; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--wash); }
+  .g-stat { font: 700 13px var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--wash); white-space: nowrap; }
+  .g-close { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--wash); cursor: pointer; font-size: 16px; }
+  .g-track { height: 5px; margin: 14px 20px 0; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .g-track i { display: block; height: 100%; width: var(--w, 0%); background: var(--blue); transition: width .35s; }
+  .g-body { padding: 22px 20px 20px; }
+  .g-kicker { margin: 0; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .g-cue { margin: 8px 0 18px; font-size: 21px; font-weight: 750; line-height: 1.25; text-wrap: balance; min-height: 2.5em; }
+  .g-cue.long { font-size: 17px; font-weight: 650; text-wrap: pretty; }
+  .g-opts { display: grid; gap: 9px; }
+  .g-opts button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; cursor: pointer;
+           border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); font-weight: 500; font-size: 15px;
+           transition: transform .12s, border-color .15s, background .15s; animation: pop .3s both; animation-delay: calc(var(--i) * 45ms); }
+  .g-opts button kbd { font: 700 11px var(--mono); color: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+  .g-opts button:not(:disabled):hover { border-color: var(--blue); transform: translateX(4px); }
+  .g-opts button:disabled { cursor: default; }
+  .g-opts .right { border-color: var(--easy); background: color-mix(in srgb, var(--easy) 14%, var(--paper)); font-weight: 650; }
+  .g-opts .wrong { border-color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, var(--paper)); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .g-foot { display: flex; align-items: center; gap: 12px; min-height: 42px; margin-top: 16px; }
+  .g-foot p { margin: 0; flex: 1; color: var(--soft); }
+  .g-foot p b { color: var(--ink); }
+  .g-end { text-align: center; padding: 10px 0 4px; }
+  .g-end .big { font: 750 54px/1 var(--sans); margin: 6px 0; }
+  .g-end p { color: var(--soft); margin: 6px 0 18px; }
+  .fc { display: block; width: 100%; height: 260px; padding: 0; border: 0; background: none; cursor: pointer;
+        touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .fc-in { width: 100%; height: 100%; }
+  .fc.turn .fc-in { animation: turn .34s cubic-bezier(.2,.8,.3,1); }
+  @keyframes turn { from { transform: scaleX(0); } }
+  .fc-face { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 12px; padding: 20px; text-align: center; border-radius: 18px; border: 1.5px solid var(--line); background: var(--wash); }
+  .fc-face.rear { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--paper)); }
+  .fc:not(.flip) .fc-face.rear, .fc.flip .fc-face:not(.rear) { display: none; }
+  .fc-face b { font-size: 21px; font-weight: 750; line-height: 1.25; text-wrap: balance; }
+  .fc-face.rear b { font-size: 24px; color: var(--blue); }
+  .fc-face b.long { font-size: 16px; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+  .fc-face small { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .fc-acts { display: flex; gap: 10px; margin-top: 14px; }
+  .fc-acts .btn { flex: 1; min-height: 44px; }
+  .fc-acts .again { color: var(--hard); } .fc-acts .got { color: var(--easy); }
+  .fc-tip { margin: 12px 0 0; text-align: center; color: var(--soft); font-size: 12.5px; }
+  .tabs { display: none; }
+  .bit { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 99; }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 900px) { #side { display: none; } }
+  @media (max-width: 720px) {
+    .top { padding: 10px 12px; gap: 8px 10px; }
+    .brand h1 { font-size: 15px; }
+    .brand p, .search kbd, .best { display: none; }
+    .search { flex: 1 1 80px; max-width: none; }
+    .search input { font-size: 16px; padding: 8px 12px; }
+    #play, #flash, #recall, #bigo, #iq { display: none; }
+    .btn { min-height: 40px; }
+    .meters { margin-left: 0; width: 100%; gap: 12px; }
+    .meter { flex: 1; min-width: 0; }
+    #stage { padding: 14px 12px 28px; }
+    h2.view { font-size: 20px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile { min-height: 96px; padding: 12px 12px 14px; }
+    .tile .gist { display: none; }
+    .tile .t { font-size: 15px; flex: 1; }
+    .back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 0 10px; padding: 0 14px 0 10px;
+        border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 500; text-decoration: none; color: inherit; }
+    .hero { padding: 16px; border-radius: 16px; }
+    .hero h2 { font-size: 24px; }
+    .hero .btn { min-height: 40px; }
+    .chips { top: -14px; }
+    .sec { padding: 14px 14px 16px; border-radius: 14px; }
+    .code pre { font-size: 12px; padding: 12px; }
+    dl.terms { grid-template-columns: 1fr; }
+    dl.terms dd { border-top: 0; padding-top: 0; }
+    dl.terms dt { background: none; padding-bottom: 2px; }
+    dl.terms dt:first-of-type + dd { border-top: 0; }
+    /* wide tables turn into stacked rows */
+    table.stack thead { display: none; }
+    table.stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
+    table.stack tr:first-child { border-top: 0; }
+    table.stack td { padding: 0; border: 0; }
+    table.stack td:first-child { flex: 1 1 50%; order: 1; }
+    table.stack td.cxc { flex: none; order: 2; }
+    table.stack td.cxc[data-l]::before { content: attr(data-l) " "; font: 500 10.5px var(--mono); color: var(--soft); text-transform: uppercase; }
+    table.stack td.wide { flex: 1 1 100%; order: 3; color: var(--soft); }
+    table.stack td.wide[data-l]::before { content: attr(data-l) ": "; font-size: 12px; font-weight: 650; }
+    .bo td:last-child { white-space: normal; }
+    .nav2 a { padding: 10px 12px; font-size: 13.5px; }
+    .tabs { display: flex; flex: none; background: var(--paper); border-top: 1px solid var(--line);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); z-index: 5; }
+    .tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 50px; padding: 6px 2px;
+        border: 0; border-radius: 12px; background: none; color: var(--soft); font-size: 11px; font-weight: 500; cursor: pointer; }
+    .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tabs button.on { color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); font-weight: 650; }
+    .tabs button:active { transform: scale(.95); }
+    .g-head { padding: 14px 14px 0; gap: 8px; }
+    .g-track { margin: 12px 14px 0; }
+    .g-body { padding: 18px 14px 16px; }
+    .g-cue { font-size: 19px; text-wrap: pretty; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .fc-face b { overflow-wrap: anywhere; }
+  .map dt a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .map dt a.ext { color: var(--blue); }
+  /* step flows, sample answers, level tag */
+  .flow { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); }
+  .flow ol { display: flex; flex-wrap: wrap; gap: 8px 4px; margin: 0; padding: 0; list-style: none; }
+  .sec .flow li { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 13px; font-weight: 650; }
+  .flow li span { padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 8px; background: var(--paper); }
+  .flow li + li::before { content: "→"; color: var(--c); font-weight: 750; }
+  .flow figcaption { margin-top: 8px; font-size: 12.5px; color: var(--soft); }
+  .say { margin: 0 0 14px; padding: 12px 16px 14px; border-radius: 4px 16px 16px 16px; border: 1.5px solid color-mix(in srgb, var(--easy) 45%, var(--line)); background: color-mix(in srgb, var(--easy) 7%, var(--paper)); }
+  .say figcaption { margin-bottom: 4px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--easy); }
+  .say blockquote { margin: 0; line-height: 1.6; }
+  .say.bad { border-color: color-mix(in srgb, var(--hard) 40%, var(--line)); background: color-mix(in srgb, var(--hard) 6%, var(--paper)); }
+  .say.bad figcaption { color: var(--hard); }
+  .qa summary span { flex: 1; }
+  .lv { align-self: flex-start; flex: none; margin-top: 1px; padding: 1px 7px; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)); border-radius: 999px; font: 700 10.5px/1.6 var(--mono); color: var(--c); }
+  /* long title: own row on phones, shorter search on laptops */
+  @media (max-width: 720px) { .brand { flex: 1 0 100%; } }
+  @media (min-width: 901px) and (max-width: 1500px) { .search { flex: 1 1 120px; min-width: 0; } }
+</style>
+<script>
+  // Analytics with consent. Visitors in Europe are asked first; elsewhere it is on by default and can be switched off
+  // from the "Analytics choices" link. Never runs on localhost or a file opened from disk.
+  (() => {
+    const GA_ID = "GTM-TQP64W46";   // Google tag ID from the Analytics install snippet (a "G-…" measurement ID also works)
+    const CLARITY_ID = "zxp51d0idk";  // Microsoft Clarity project ID
+    const KEY = "dsa-analytics";      // "yes" or "no"; one answer covers every page on this site
+    const live = location.protocol === "https:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    // EU, EEA, UK and Switzerland by clock setting, including the EU's overseas regions. An unknown timezone is asked too.
+    const mustAsk = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy))/.test(tz);
+    const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const allowed = () => saved() === "yes" || (saved() !== "no" && !mustAsk);
+    const load = src => { const s = document.createElement("script"); s.async = true; s.src = src; document.head.append(s); };
+    let running = false;
+    function start() {
+      if (running || !live) return; running = true;
+      if (GA_ID) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+        window.gtag("js", new Date());
+        if (GA_ID.startsWith("GTM-")) load("https://www.googletagmanager.com/gtm.js?id=" + GA_ID);          // as in Google's own snippet for this tag
+        else { window.gtag("config", GA_ID); load("https://www.googletagmanager.com/gtag/js?id=" + GA_ID); } }
+      if (CLARITY_ID) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        load("https://www.clarity.ms/tag/" + CLARITY_ID); window.clarity("consent"); }
+    }
+    function stop() {                                  // scripts already on the page cannot be unloaded, so tell them to stop; nothing loads from the next visit
+      if (!running) return;
+      if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
+      if (window.clarity) window.clarity("consent", false);
+    }
+    if (allowed()) start();
+
+    // ---- banner ----
+    let bar = null;
+    function choose(yes) { try { localStorage.setItem(KEY, yes ? "yes" : "no"); } catch {} yes ? start() : stop(); if (bar) bar.hidden = true; }
+    function ask() {
+      if (!bar) {
+        const css = document.createElement("style");
+        css.textContent = `.an-bar { position: fixed; left: 50%; translate: -50% 0; z-index: 30; display: flex; align-items: center; gap: 12px 16px; width: min(720px, calc(100vw - 24px));
+            padding: 14px 16px; border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #14203a); border: 1.5px solid var(--line, #d3dcea);
+            box-shadow: 0 12px 40px rgba(0,0,0,.22); font: 400 13.5px/1.5 var(--sans, system-ui, sans-serif); }
+          .an-bar[hidden] { display: none; } .an-bar div { flex: 1; min-width: 0; } .an-bar b { display: block; font-size: 14.5px; font-weight: 750; }
+          .an-bar span { color: var(--soft, #52607a); } .an-bar i { font-style: normal; font-size: 12px; white-space: nowrap; } .an-bar p { display: flex; gap: 8px; margin: 0; flex: none; }
+          .an-bar button { padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line, #d3dcea); background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+          .an-bar button:hover { border-color: var(--blue, #1c4fd1); }
+          @media (max-width: 600px) { .an-bar { flex-direction: column; align-items: stretch; } .an-bar button { flex: 1; min-height: 42px; } }`;
+        document.head.append(css);
+        bar = document.createElement("section"); bar.className = "an-bar"; bar.setAttribute("aria-label", "Analytics choice");
+        bar.innerHTML = `<div><b>Quick question</b><span>Can we track which topics you open? It helps us build better content. Uses Google Analytics and Microsoft Clarity (clicks and scrolling).</span></div>
+          <p><button type="button" data-an="no">Nope</button><button type="button" data-an="yes">Okay</button></p>`;
+        bar.onclick = e => { const b = e.target.closest("[data-an]"); if (b) choose(b.dataset.an === "yes"); };
+        document.body.append(bar);
+      }
+      const tabs = document.querySelector("nav.tabs");                // sit above the phone tab bar where a page has one
+      bar.style.bottom = 12 + (tabs ? tabs.offsetHeight : 0) + "px"; bar.hidden = false;
+    }
+    window.analyticsChoices = ask;
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-analytics-choices]")) ask(); });
+    const first = () => { if (live && mustAsk && !saved()) ask(); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", first) : first();
+  })();
+</script>
+</head>
+<body>
+<!-- seo:noscript:start (read by crawlers and assistants that do not run scripts; hidden in a normal browser) -->
+<noscript>
+  <h1>Microservices, Kafka &amp; Redis Quick Revision</h1>
+  <p>Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.</p>
+  <h2>Topics</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#splitting">From Monolith to Services</a>: When to split, what to split first, and how to do it without stopping.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#borders">Borders &amp; Data Ownership</a>: Bounded contexts, aggregates, and life without joins.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#talking">Sync, Async, REST &amp; gRPC</a>: How services talk, and what each choice costs.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#failures">Timeouts, Retries &amp; Breakers in Code</a>: Build a circuit breaker, and see how retries can kill a system.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#sagacode">Saga: a Working Orchestrator</a>: Steps, compensation, crashes in the middle and stuck sagas.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#idempotency">Idempotency &amp; Outbox in SQL</a>: Click twice, pay once. And never lose an event.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#running">Contracts, Security &amp; Tracing</a>: Release alone, trust nobody, and follow one request everywhere.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkacore">Kafka: the Core Ideas</a>: A log, not a queue. Topics, partitions, offsets and groups.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkakeys">Keys, Order &amp; Hot Partitions</a>: Which partition does it go to, and what if one gets too much?</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaclients">Producer &amp; Consumer Settings</a>: The handful of settings worth knowing by name.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaretry">Failures, Retry Topics &amp; Schemas</a>: One bad record must not stop the line.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkasizing">Retention, Compaction &amp; Sizing</a>: How long, how much, how many partitions, and what lag means.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkatools">Connect, Streams &amp; Design Questions</a>: What is around Kafka, and the scenarios you may be given.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#rediscore">Redis: Why It Is Fast &amp; Data Types</a>: One thread, all in memory, and the right type for each job.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisexpiry">Expiry, Eviction &amp; Memory</a>: What happens at the end of a TTL, and when memory is full.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#rediscache">Cache Bugs Interviewers Love</a>: Stale data, stampedes, hot keys and big keys.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisatomic">Transactions, Lua &amp; Rate Limits</a>: Several commands as one, and a rate limiter that is correct.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redislock">Distributed Locks</a>: SET NX, a safe unlock, and why a lock alone is not enough.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisha">Persistence, Replicas &amp; Cluster</a>: RDB, AOF, Sentinel, hash slots and what you can lose.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisops">Pub/Sub, Streams &amp; Production Tips</a>: Messages in Redis, and commands that can stop your site.</li></ul>
+  <h2>Related pages</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/os-quick-revision/">Operating Systems Quick Revision</a>: Interactive operating systems revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/networks-quick-revision/">Computer Networks Quick Revision</a>: Interactive computer networks revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/">DBMS Quick Revision</a>: Interactive DBMS revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/hr-quick-revision/">HR &amp; Behavioural Quick Revision</a>: Interactive HR and behavioural interview prep for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/testing-quick-revision/">Testing Quick Revision</a>: Interactive software testing revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/java-quick-revision/">Java Quick Revision</a>: Java revision guide: collections, threads, JVM.</li><li><a href="https://priynshuchouhn.github.io/spring-boot-quick-revision/">Spring Boot Quick Revision</a>: Spring Boot revision guide with annotations.</li><li><a href="https://priynshuchouhn.github.io/hld-quick-revision/">HLD Quick Revision</a>: System design revision guide with design problems.</li><li><a href="https://priynshuchouhn.github.io/lld-quick-revision/">LLD Quick Revision</a>: Low-level design guide with worked Java designs.</li><li><a href="https://priynshuchouhn.github.io/sql-quick-revision/">SQL Quick Revision</a>: SQL revision guide with runnable queries.</li><li><a href="https://priynshuchouhn.github.io/dsa-quick-revision/">DSA Quick Revision</a>: Data structures and algorithms revision guide.</li></ul>
+  <p>This page needs JavaScript for its interactive features.</p>
+</noscript>
+<!-- seo:noscript:end -->
+<header class="top">
+  <div class="brand" id="brand">
+    <h1>Microservices, Kafka &amp; Redis Quick <mark>Revision</mark></h1>
+    <p>20 topics: design, code, settings, scenarios.</p>
+  </div>
+  <label class="search">
+    <input id="q" type="search" placeholder="Search anything…" aria-label="Search every topic">
+    <kbd>/</kbd>
+  </label>
+  <div class="actions">
+    <button class="btn primary" id="play">▶ Quiz me</button>
+    <button class="btn" id="flash" title="One fact per card: tap to flip, swipe to sort">Flashcards</button>
+    <button class="btn" id="recall" title="Blur definitions and code; tap one to reveal it">Hide answers</button>
+    <button class="btn" id="bigo" title="Every topic and the guide that covers it">Topic map</button>
+    <button class="btn" id="iq" title="Every interview question in the guide on one page">Interview Q&amp;A</button>
+    <button class="btn icon" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme">◐</button>
+  </div>
+  <div class="meters">
+    <span class="best" id="best" title="Best quiz streak"></span>
+    <div class="meter" id="m-rev">Revised <b></b><i></i></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav id="side" aria-label="Topics"></nav>
+  <main id="stage"></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button id="t-home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Topics</button>
+  <button id="t-bigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg>Map</button>
+  <button id="t-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="12" height="16" rx="2"/><path d="M4 7v10"/></svg>Cards</button>
+  <button id="t-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/></svg>Quiz</button>
+  <button id="t-hide" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Hide</span></button>
+</nav>
+
+<dialog id="game" aria-label="Quiz">
+  <div class="g-head">
+    <select id="g-topic" aria-label="Quiz topic"></select>
+    <span class="g-stat" id="g-score" title="Score this round">0</span>
+    <span class="g-stat" id="g-streak" title="Current streak">🔥 0</span>
+    <button class="g-close" id="g-close" aria-label="Close quiz">✕</button>
+  </div>
+  <div class="g-track"><i id="g-bar"></i></div>
+  <div class="g-body" id="g-body"></div>
+</dialog>
+
+<dialog id="cards" aria-label="Flashcards">
+  <div class="g-head">
+    <select id="c-topic" aria-label="Flashcard topic"></select>
+    <span class="g-stat" id="c-count" title="Cards you knew">0/0</span>
+    <button class="g-close" id="c-close" aria-label="Close flashcards">✕</button>
+  </div>
+  <div class="g-track"><i id="c-bar"></i></div>
+  <div class="g-body" id="c-body"></div>
+</dialog>
+
+<script>
+/* Content. One object per topic: id, t: title, g: starts a sidebar group, gist, s: sections of { h: heading, b: blocks }.
+   Blocks: {p} paragraph, {note}, {ul}, {ol}, {code, cap, l: language}, {terms: [[term, definition]]},
+           {tb: {hd, rows, term}} table, {qa: [[question, answer, 2 if it is an SDE-2 question]]},
+           {flow: [step, step], cap}, {say: "sample answer", cap, bad: true for a weak one}.
+   Markup inside text: **bold** and `code`. "// →" in the code shows what that line prints. */
+const T = [
+{ id: "splitting", g: "Microservices", t: "From Monolith to Services", gist: "When to split, what to split first, and how to do it without stopping.", s: [
+  { h: "Do you need it?", b: [
+    { tb: { hd: ["Good reasons", "Bad reasons"], rows: [
+      ["Teams wait for each other to release", "“Netflix does it”"],
+      ["One part needs far more machines", "The code is messy (it will be messy and remote)"],
+      ["One part must stay up when others fail", "A small team with a new product"],
+      ["Parts need different security or technology", "To put it on a resume"] ] } },
+    { terms: [
+      ["Modular monolith", "One deployable app with strict inner borders. Often the best first step."],
+      ["Distributed monolith", "Many services that must be released together. All the cost, none of the gain."],
+      ["Conway’s law", "Systems end up shaped like the way the company’s teams talk to each other."] ] } ] },
+  { h: "Strangler fig: replace it piece by piece", b: [
+    { flow: ["Put a proxy in front", "Build one part as a new service", "Send a little traffic to it", "Send all of it", "Delete the old code"], cap: "At every step you can go back by changing one route" },
+    { ul: ["**First:** something at the edge with few links, such as notifications.", "**Not first:** the core that everyone calls, such as users or orders.", "The hard part is not the code but the **data**. Plan it before you start."] } ] },
+  { h: "Move the data", b: [
+    { ol: ["Only the new service’s code may touch its tables, still in the old database.", "Create the new database and copy the old rows.", "Keep both in sync with change data capture.", "Compare them for a while.", "Switch reads, then writes. Keep the way back open.", "Drop the old tables."] },
+    { note: "Writing to both databases from the code looks easier, but one write can fail and the other succeed. Capture changes from the log." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Monolith or microservices for a new product?", "A modular monolith. You do not know the right borders yet, and moving code inside one app is cheap. Split when a team or a part truly needs it."],
+    ["What are the downsides of microservices?", "Network failures, no joins or shared transactions, harder debugging and testing, more to run and pay for."],
+    ["What is the strangler fig pattern?", "Put a proxy in front of the old system and move one feature at a time to new services, until nothing is left of the old one."],
+    ["How big should a service be?", "One team can own it, it can do its main job mostly alone, and you can explain it in one sentence. Lines of code do not matter."],
+    ["Which part would you take out first?", "One with clear borders, few links and a real benefit, such as notifications or image processing.", 2],
+    ["When would you merge services again?", "When they always change together, call each other for each request, or one small team runs many of them.", 2],
+    ["How do you split a shared database?", "Give each table one owner, make others use its API or events, then move the tables with change data capture and compare before you switch.", 2] ] } ] } ] },
+
+{ id: "borders", t: "Borders & Data Ownership", gist: "Bounded contexts, aggregates, and life without joins.", s: [
+  { h: "Find the borders", b: [
+    { p: "Listen to the words. In sales, a **product** has a price and a photo. In the warehouse it has a weight and a shelf. Two meanings: two contexts, two models." },
+    { terms: [
+      ["Aggregate", "A small group of objects that must always be right together, changed in one transaction."],
+      ["Anti-corruption layer", "A translator at your border, so another system’s odd model does not leak into yours."],
+      ["Shared library", "Fine for logging. Dangerous for business objects, because all services must update together."],
+      ["Reference by ID", "Keep only the other thing’s key, not a copy of the whole object."] ] } ] },
+  { h: "I need data from another service", b: [
+    { tb: { hd: ["Way", "Good when", "Price"], rows: [
+      ["Ask its API each time", "You need the newest value", "Slower, and you are down when it is down"],
+      ["Keep a small copy from its events", "You read it often, a little old is fine", "Slightly behind, extra storage"],
+      ["API composition", "One screen joins two or three services", "Paging and sorting across them is hard"],
+      ["A read model (CQRS)", "Search and lists over many services", "One more thing to build and run"] ] } },
+    { note: "Copy only the **fields you need**. And at the moment of truth, store the value: an order keeps the price the customer paid, not a link to today’s price." } ] },
+  { h: "The N+1 problem over the network", b: [
+    { p: "A list of 50 orders, and for each one a call for the customer: 50 calls of 20 ms are one second. Offer a **batch endpoint**." },
+    { cap: "Load all at once, then join in memory", code:
+`record Order(int id, int customerId) {}
+record Row(int orderId, String customer) {}
+
+class OrderList {
+    /** names: one call for many IDs, such as GET /customers?ids=1,2,3 */
+    static List<Row> rows(List<Order> orders, Function<Set<Integer>, Map<Integer, String>> names) {
+        Set<Integer> ids = orders.stream().map(Order::customerId).collect(Collectors.toCollection(TreeSet::new));
+        Map<Integer, String> byId = names.apply(ids);                       // one call
+        return orders.stream()
+                .map(o -> new Row(o.id(), byId.getOrDefault(o.customerId(), "unknown")))   // still works if one is missing
+                .toList();
+    }
+
+    public static void main(String[] args) {
+        var orders = List.of(new Order(1, 7), new Order(2, 8), new Order(3, 7));
+        var rows = rows(orders, ids -> { System.out.println("call " + ids); return Map.of(7, "Asha"); });
+        rows.forEach(System.out::println);
+        // → call [7, 8]
+        // → Row[orderId=1, customer=Asha]
+        // → Row[orderId=2, customer=unknown]
+        // → Row[orderId=3, customer=Asha]
+    }
+}` } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Why should each service have its own database?", "So it can change its tables without asking others, and so nobody goes around its rules. It need not be a separate server: a separate schema and login is a fine start."],
+    ["How do you join data from two services?", "Compose it in an API, keep a small copy from events, or build a read model for searches."],
+    ["What is a bounded context?", "An area where each word has exactly one meaning and one model. It is a good candidate for a service."],
+    ["Is copying data between services bad?", "No, if one service stays the owner and the others only read their copy. Two owners are bad.", 2],
+    ["What is an anti-corruption layer?", "Code at the border that translates a foreign model into yours, so changes over there touch only one place.", 2],
+    ["How do you do a report over ten services?", "Not with live calls. Send events or change data to a warehouse and run the report there.", 2],
+    ["How do you find out that a copy has drifted from its owner?", "A regular job compares counts and checksums, alerts on a difference, and can rebuild the copy from the source.", 2] ] } ] } ] },
+
+{ id: "talking", t: "Sync, Async, REST & gRPC", gist: "How services talk, and what each choice costs.", s: [
+  { h: "The availability sum", b: [
+    { cap: "A chain of live calls", code:
+`double one = 0.999;                                    // 99.9% each
+System.out.printf("%.2f%%%n", Math.pow(one, 5) * 100);  // → 99.50%
+System.out.printf("%.0f h a month%n", (1 - Math.pow(one, 5)) * 730);   // → 4 h a month` },
+    { p: "Five services in a row, each up 99.9% of the time, give 99.5% together. So keep chains short, and use events where nobody waits for an answer." } ] },
+  { h: "Sync or async", b: [
+    { tb: { hd: ["", "Synchronous call", "Event or message"], rows: [
+      ["You get", "The answer now", "Only “accepted”"],
+      ["Other side is down", "You fail too, unless you have a fallback", "It works through the backlog later"],
+      ["Many receivers", "You call each one", "They subscribe, you know nothing"],
+      ["Debugging", "Easier", "Needs tracing"],
+      ["Use for", "Price check, login", "Email, search index, analytics"] ] } } ] },
+  { h: "REST or gRPC", b: [
+    { tb: { hd: ["", "REST + JSON", "gRPC"], rows: [
+      ["Format", "Text, easy to read", "Protobuf, small and quick"],
+      ["Contract", "OpenAPI, optional", "`.proto` file, required"],
+      ["Streaming", "Limited", "Both directions"],
+      ["Browser", "Direct", "Needs a proxy (gRPC-Web)"],
+      ["Load balancing", "Simple", "One long connection, so you need layer 7"],
+      ["Best for", "Public APIs", "Many inner calls"] ] } },
+    { cap: "order.proto", l: "txt", code:
+`syntax = "proto3";
+
+service Orders {
+  rpc Get (GetOrder) returns (Order);
+  rpc Watch (GetOrder) returns (stream Order);   // server streaming
+}
+message GetOrder { int64 id = 1; }
+message Order {
+  int64 id = 1;                                  // the number is the contract, not the name
+  string status = 2;
+  reserved 3;                                    // never use an old number again
+}` } ] },
+  { h: "What goes into an event?", b: [
+    { tb: { hd: ["Style", "Holds", "Trade-off"], rows: [
+      ["Notification", "Only the ID", "Small, but every reader calls you back"],
+      ["State transfer", "The fields that others need", "No calls back, but a bigger contract"] ] } },
+    { p: "Always include: event ID, type, time, version and the ID of the thing it is about." } ] },
+  { h: "Backend for frontend", b: [
+    { p: "The phone needs 5 fields, the website 40. A **BFF** is a thin layer for one kind of client that calls the services and returns exactly what that screen needs. Keep business rules out of it." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["When sync and when async?", "Sync if the user needs the answer to go on. Async if it may happen a moment later or has many receivers."],
+    ["REST vs gRPC?", "REST with JSON is simple and works everywhere. gRPC is smaller and faster with a strict contract, so it is good between services."],
+    ["What is a BFF?", "Backend for frontend: one thin API per client type, shaped for its screens."],
+    ["What is temporal coupling?", "Both sides must be up at the same moment. A queue removes that.", 2],
+    ["gRPC calls all land on one pod. Why?", "It keeps one HTTP/2 connection open, and a layer 4 balancer only spreads connections. Use layer 7 or client-side balancing.", 2],
+    ["How do you change a protobuf message safely?", "Add fields with new numbers, never reuse or change a number, and mark removed ones as `reserved`.", 2],
+    ["How do you make an async flow feel good for a user?", "Answer 202 with an ID, show “in progress”, then update by polling, WebSocket or a notification.", 2] ] } ] } ] },
+
+{ id: "failures", t: "Timeouts, Retries & Breakers in Code", gist: "Build a circuit breaker, and see how retries can kill a system.", s: [
+  { h: "The retry storm", b: [
+    { cap: "Every layer tries 3 times", code:
+`int tries = 3, layers = 4;                    // gateway → A → B → C, each retries
+System.out.println((int) Math.pow(tries, layers - 1));   // → 27` },
+    { p: "C is weak, and one user click hits it 27 times. Retry in **one** layer only, with growing random waits, and keep a **retry budget**: for example at most 10% extra calls." },
+    { tb: { hd: ["Retry", "Do not retry"], rows: [
+      ["Connection failed, 503, 429 (after the given wait)", "400, 401, 403, 404: it will fail again"],
+      ["Reads, and writes with an idempotency key", "A payment without a key"] ] } } ] },
+  { h: "Pass the deadline on", b: [
+    { p: "The user waits 2 seconds at most. If the gateway has already used 1.5, service B should not start a job of 1 second. Send the **time that is left** with the call. gRPC has this built in (deadlines)." } ] },
+  { h: "A circuit breaker", b: [
+    { flow: ["Closed: calls go through", "Too many failures", "Open: fail at once", "After a pause, half-open: one test", "Works? Closed again"], cap: "It protects you from waiting, and gives the other service time to recover" },
+    { cap: "Breaker.java", code:
+`class Breaker {
+    private final int limit;
+    private final long pauseMs;
+    private final LongSupplier clock;          // passed in, so tests need not wait
+    private int failures = 0;
+    private long openedAt = -1;                // -1: closed
+    private boolean testing = false;
+
+    Breaker(int limit, long pauseMs, LongSupplier clock) {
+        this.limit = limit; this.pauseMs = pauseMs; this.clock = clock;
+    }
+
+    <T> T call(Supplier<T> work, Supplier<T> fallback) {
+        if (!mayCall()) return fallback.get();
+        try {
+            T result = work.get();             // outside the lock: this may be slow
+            onSuccess();
+            return result;
+        } catch (RuntimeException e) {
+            onFailure();
+            return fallback.get();
+        }
+    }
+
+    private synchronized boolean mayCall() {
+        if (openedAt < 0) return true;
+        if (testing || clock.getAsLong() - openedAt < pauseMs) return false;
+        return testing = true;                 // half-open: exactly one test call
+    }
+    private synchronized void onSuccess() { failures = 0; openedAt = -1; testing = false; }
+    private synchronized void onFailure() {
+        if (testing || ++failures >= limit) { openedAt = clock.getAsLong(); testing = false; }
+    }
+}` },
+    { note: "In real projects use **Resilience4j** or a service mesh. In an interview, be ready to explain the three states and why only one test call is let through." } ] },
+  { h: "Bulkhead", b: [
+    { p: "Give each neighbour its own small limit, such as 20 calls at a time. If the review service hangs, it uses up only its 20, and checkout still works. A `Semaphore` is enough." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Why does every remote call need a timeout?", "Without one, a slow service holds your threads until none is left, and then you are down as well."],
+    ["Explain the states of a circuit breaker.", "Closed: normal. Open: fail at once. Half-open: a test call decides whether to close again."],
+    ["What is exponential backoff with jitter?", "Wait longer after each failure, plus a random part, so that all clients do not come back in the same second."],
+    ["How do you choose a timeout?", "Look at the normal p99 of that call and add some room. It must be shorter than the caller’s own timeout.", 2],
+    ["What is a retry storm, and how do you stop it?", "Retries in several layers multiply. Retry in one layer, use backoff with jitter, a budget and a breaker.", 2],
+    ["Bulkhead vs circuit breaker?", "A bulkhead limits how many calls run at once. A breaker stops calls when too many fail. Use both.", 2],
+    ["What is a good fallback?", "Something honest and useful: a cached list, a default, or “reviews are not available now”. Never a made-up price.", 2],
+    ["What is load shedding?", "When too full, refuse some requests early with 503, least important first, so the rest are still quick.", 2] ] } ] } ] },
+
+{ id: "sagacode", t: "Saga: a Working Orchestrator", gist: "Steps, compensation, crashes in the middle and stuck sagas.", s: [
+  { h: "Run forward, undo backwards", b: [
+    { p: "The idea is in the HLD guide. Here is what interviewers ask next: **show me**." },
+    { cap: "Saga.java", code:
+`class Saga {
+    record Step(String name, Runnable action, Runnable undo) {}
+
+    static boolean run(List<Step> steps, Consumer<String> log) {
+        var finished = new ArrayDeque<Step>();
+        for (Step s : steps) {
+            try {
+                s.action().run();
+                finished.push(s);
+                log.accept(s.name() + " done");
+            } catch (RuntimeException e) {
+                log.accept(s.name() + " failed");
+                while (!finished.isEmpty()) {              // newest first
+                    Step f = finished.pop();
+                    f.undo().run();                        // real life: retry until it works
+                    log.accept(f.name() + " undone");
+                }
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        boolean ok = run(List.of(
+                new Step("stock", () -> {}, () -> {}),
+                new Step("payment", () -> {}, () -> {}),
+                new Step("courier", () -> { throw new IllegalStateException(); }, () -> {})),
+                System.out::println);
+        System.out.println(ok);
+        // → stock done
+        // → payment done
+        // → courier failed
+        // → payment undone
+        // → stock undone
+        // → false
+    }
+}` } ] },
+  { h: "What is missing for production", b: [
+    { ul: ["**Save the state** in a table before and after each step. After a crash, another instance continues.", "**Every step is safe to repeat**, because after a crash you do not know whether it ran.", "**A timeout for each step**, and a job that finds sagas that are stuck.", "**Undo must not give up.** Retry, then tell a human."] },
+    { cap: "The saga table", l: "sql", code:
+`CREATE TABLE saga (
+    id         UUID PRIMARY KEY,
+    order_id   BIGINT      NOT NULL UNIQUE,
+    step       VARCHAR(30) NOT NULL,
+    status     VARCHAR(20) NOT NULL CHECK (status IN ('RUNNING','UNDOING','DONE','FAILED')),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+-- which ones are stuck?
+SELECT id, step FROM saga
+WHERE status IN ('RUNNING','UNDOING') AND updated_at < now() - INTERVAL '5 minutes';` } ] },
+  { h: "Order the steps well", b: [
+    { terms: [
+      ["Compensatable step", "Can be reversed later: reserve stock, hold money."],
+      ["Pivot step", "The point of no return. After it, the saga must go forward."],
+      ["Retriable step", "Comes after that point and will work in the end if you try again: send the mail, book the courier."],
+      ["Semantic lock", "A status such as PENDING that tells others: this is still in progress."] ] },
+    { note: "Put steps that fail often and cost nothing **first**. **Hold** the money first and take it at the end, so an undo is only a release and not a refund." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Saga vs two-phase commit?", "Two-phase commit locks everything until all agree. A saga commits each step at once and undoes it later if needed, so others may see the middle.", 2],
+    ["Orchestration or choreography?", "Two or three simple steps: events are fine. More steps or rules: an orchestrator, because you can see the state in one place."],
+    ["What if the undo step fails?", "Retry with backoff. It must be safe to repeat. If it still fails, put it in a list for a human and raise an alert.", 2],
+    ["The orchestrator crashes in the middle. What happens?", "Its state is in the database. Another instance finds the saga, repeats the current step safely and goes on.", 2],
+    ["A saga has no isolation. What can go wrong?", "Others read or change data in the middle. Use a PENDING status, check again before the final step, or reserve instead of changing.", 2],
+    ["Which tools can help?", "Temporal, Camunda or AWS Step Functions save the state and handle retries for you.", 2] ] } ] } ] },
+
+{ id: "idempotency", t: "Idempotency & Outbox in SQL", gist: "Click twice, pay once. And never lose an event.", s: [
+  { h: "Idempotency key", b: [
+    { p: "The client makes a random key for each **intention** and sends the same key when it tries again. The server remembers the answer." },
+    { cap: "PostgreSQL", l: "sql", code:
+`CREATE TABLE idempotency (
+    key       VARCHAR(80) PRIMARY KEY,
+    body_hash VARCHAR(64) NOT NULL,
+    response  TEXT                         -- null: still working on it
+);
+
+INSERT INTO idempotency (key, body_hash) VALUES ('k-81', 'a1b2')
+ON CONFLICT (key) DO NOTHING;
+-- 1 row: new, do the work and save the response in the same transaction
+-- 0 rows: seen before, look at the saved row` },
+    { tb: { hd: ["The saved row", "Answer"], rows: [
+      ["Same hash, has a response", "Send the saved response again"],
+      ["Same hash, no response yet", "409: still running, try again soon"],
+      ["Different hash", "422: this key was used for something else"] ] } },
+    { note: "Check and insert must be **one** step. “SELECT, then INSERT” lets two fast clicks through. And if you call a payment company, pass the key on to them too." } ] },
+  { h: "Outbox: publish without losing", b: [
+    { cap: "Same transaction, then a relay", l: "sql", code:
+`CREATE TABLE outbox (
+    id      BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    topic   VARCHAR(80) NOT NULL,
+    msg_key VARCHAR(80) NOT NULL,
+    payload TEXT        NOT NULL,
+    sent_at TIMESTAMPTZ
+);
+CREATE INDEX outbox_todo ON outbox (id) WHERE sent_at IS NULL;
+
+-- the relay; several may run side by side
+BEGIN;
+SELECT id, topic, msg_key, payload FROM outbox
+WHERE sent_at IS NULL ORDER BY id LIMIT 100
+FOR UPDATE SKIP LOCKED;                    -- take rows nobody else has taken
+-- send them to Kafka, wait for the acks, then:
+UPDATE outbox SET sent_at = now() WHERE id = ANY (ARRAY[1, 2, 3]);
+COMMIT;` },
+    { p: "**Watch out:** with several relays, two events of the same order can be sent in the wrong order. If order matters, use one relay, split the work by key, or let Debezium read the log." } ] },
+  { h: "Inbox: the receiver’s side", b: [
+    { p: "The relay may send twice, so the receiver inserts the event ID into a `processed` table **in the same transaction** as its change. Zero rows inserted means: already done, skip it." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What does idempotent mean?", "Doing it twice has the same effect as doing it once. “Set to 5” is, “add 5” is not."],
+    ["Which HTTP methods are idempotent?", "GET, PUT, DELETE, HEAD and OPTIONS by design. POST is not, so it needs a key. PATCH depends on what it does."],
+    ["A user clicks “Pay” twice. How do you charge once?", "An idempotency key made when the page opens, with a unique constraint on the server. The second request gets the first answer."],
+    ["What problem does the outbox solve?", "Saving to the database and sending an event cannot be one transaction. So save the event in the same database and send it afterwards."],
+    ["Who should create the idempotency key?", "The client, once per intention. If the server makes it, a retry looks like something new.", 2],
+    ["How long do you keep the keys?", "Longer than any client retries, often 24 hours or more. Then delete old rows with a job.", 2],
+    ["Polling relay or Debezium?", "Polling is simple but adds load and a small delay. Debezium reads the database log: quick and in order, but one more system to run.", 2],
+    ["What does `SKIP LOCKED` do?", "It skips rows that another transaction holds, instead of waiting. That turns a table into a simple job queue.", 2] ] } ] } ] },
+
+{ id: "running", t: "Contracts, Security & Tracing", gist: "Release alone, trust nobody, and follow one request everywhere.", s: [
+  { h: "Release without breaking others", b: [
+    { tb: { hd: ["Change", "Safe?"], rows: [
+      ["Add an optional field to the answer", "Yes, if readers ignore unknown fields"],
+      ["Add a new optional input", "Yes"],
+      ["Add a **required** input", "No"],
+      ["Rename or remove a field", "No"],
+      ["Change a type or a meaning", "No, and the second one is not even noticed"],
+      ["Add a new enum value", "Careful: old readers may crash"] ] } },
+    { flow: ["Add the new field", "Write both", "Move the readers", "Stop writing the old one", "Remove it"], cap: "Expand and contract: works for APIs, events and database columns" } ] },
+  { h: "Security between services", b: [
+    { ul: ["**The inner network is not safe.** One hacked pod must not reach everything (zero trust).", "**mTLS** proves which service is calling. A mesh can do it for you.", "Pass on **who the user is** with a signed token, and check rights again in each service.", "Each service gets its own database login with only the rights it needs.", "The gateway checks the token. The service checks whether this user may see **this** order."] } ] },
+  { h: "Follow one request", b: [
+    { p: "Each request gets a **trace ID** at the edge. Every service passes it on, over HTTP in the `traceparent` header and over Kafka in a record header. Put it into every log line." },
+    { cap: "traceparent", code:
+`String header = "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01";
+String[] p = header.split("-");               // version, trace, parent span, flags
+System.out.println(p[1].length() + " " + p[2].length());   // → 32 16
+System.out.println("01".equals(p[3]) ? "sampled" : "not sampled");   // → sampled` },
+    { terms: [
+      ["Span", "One piece of work in a trace, with start and end."],
+      ["Head sampling", "Decide at the start which requests to record. Simple, but may miss the rare error."],
+      ["Tail sampling", "Decide at the end, so you can keep all slow and failed ones."] ] } ] },
+  { h: "“It is slow.” Ten minutes, live", b: [
+    { ol: ["Since when, for whom, which endpoint? Was there a release?", "Look at one slow **trace**: which span is the long one?", "Is it working or **waiting** (pool, lock, other service)?", "Check that service: CPU, GC, connection pool, slow queries.", "Reduce the pain: roll back, switch off, add instances.", "Then fix the cause and add an alert."] } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["How do you version an API?", "Avoid it by only adding. For a breaking change, run v1 and v2 side by side, watch who still uses v1, and remove it when nobody does."],
+    ["How do you find an error across ten services?", "One trace ID in all logs and calls. Search for it, or open the trace."],
+    ["Authentication at the gateway or in each service?", "The gateway checks the token once. Each service still checks what this user may do with its own data."],
+    ["What is consumer-driven contract testing?", "Each consumer writes down what it needs. The provider’s build runs those checks, so it cannot break them by accident.", 2],
+    ["How do you test a microservice system?", "Many unit tests, integration tests with real databases in containers, contract tests between services, and only a few end-to-end tests.", 2],
+    ["What does a service mesh give you?", "mTLS, retries, timeouts, traffic splitting and metrics without changing code. The price is more parts and a little delay.", 2],
+    ["Canary vs blue-green?", "Canary gives the new version to a few users and grows. Blue-green keeps two full versions and switches at once.", 2] ] } ] } ] },
+{ id: "kafkacore", g: "Kafka", t: "Kafka: the Core Ideas", gist: "A log, not a queue. Topics, partitions, offsets and groups.", s: [
+  { h: "The words", b: [
+    { terms: [
+      ["Topic", "A named stream of events, such as `orders`."],
+      ["Partition", "One ordered log inside it. The unit of order and of parallel work."],
+      ["Offset", "The position of a record in its log."],
+      ["Consumer group", "Readers that share the work. Each log goes to exactly one of them."],
+      ["Broker", "One Kafka server."],
+      ["Replication factor", "How many copies exist. Three is normal in production."] ] },
+    { flow: ["Producer", "Topic orders: P0, P1, P2", "Group billing: 3 readers", "Group email: 1 reader"], cap: "Each group gets every event once and keeps its own position" } ] },
+  { h: "Log or queue", b: [
+    { tb: { hd: ["", "Kafka", "Classic queue (RabbitMQ)"], rows: [
+      ["After reading", "The record stays until its time is up", "The message is removed"],
+      ["Read again", "Yes, move the offset back", "No"],
+      ["Order", "Inside a partition", "Inside a queue, with one reader"],
+      ["Routing", "Simple: by topic and key", "Rich: exchanges and patterns"],
+      ["Priority, delay per message", "Not built in", "Yes"],
+      ["Best for", "Streams, many readers, history", "Jobs, one reader each"] ] } } ] },
+  { h: "How many readers?", b: [
+    { cap: "Partitions and consumers", code:
+`static int busy(int partitions, int consumers) { return Math.min(partitions, consumers); }
+
+public static void main(String[] args) {
+    System.out.println(busy(6, 3));    // → 3
+    System.out.println(busy(6, 6));    // → 6
+    System.out.println(busy(6, 10));   // → 6
+}` },
+    { p: "With 6 partitions and 10 consumers in one group, **4 sit idle**. More readers than partitions never helps." } ] },
+  { h: "Share groups: Kafka as a queue", b: [
+    { p: "Since Kafka 4.2 a **share group** is ready for production. Many consumers can read the **same** partition, and each record is confirmed one by one, like in a queue. So you can have more readers than partitions, but you give up order. Exactly-once is not supported there yet." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is a partition and why do we need it?", "A piece of a topic with its own order. Partitions can live on different brokers and be read in parallel, so they give scale."],
+    ["Does Kafka keep messages in order?", "Only inside one partition. Give related events the same key, and they go to the same one."],
+    ["What is a consumer group?", "Consumers that share the partitions of a topic. Two groups are independent, and both see every event."],
+    ["10 consumers, 6 partitions. What happens?", "Six work, four are idle and wait as a reserve."],
+    ["Kafka vs RabbitMQ?", "Kafka is a log: high volume, many readers, can replay. RabbitMQ is a broker for jobs: flexible routing, priorities, message removed after it is confirmed."],
+    ["Where are the consumer offsets stored?", "In an internal topic of Kafka, `__consumer_offsets`."],
+    ["What is a share group?", "Consumers that work together on the same partitions with a confirmation per record. Good for independent jobs, without order.", 2],
+    ["When would you **not** use Kafka?", "Small volume, request and answer, delays or priorities per message, or a team that cannot run it. A database table or a simple queue may be enough.", 2] ] } ] } ] },
+
+{ id: "kafkakeys", t: "Keys, Order & Hot Partitions", gist: "Which partition does it go to, and what if one gets too much?", s: [
+  { h: "Choosing the partition", b: [
+    { tb: { hd: ["Record has", "Goes to"], rows: [
+      ["A key", "hash(key) mod number of partitions. Same key, same place"],
+      ["No key", "Sticky: fill a batch for one partition, then change"],
+      ["An explicit partition", "Exactly that one"] ] } },
+    { cap: "Same key, same partition. Until you add partitions", code:
+`static int partition(String key, int count) { return Math.floorMod(key.hashCode(), count); }   // Kafka uses murmur2
+
+public static void main(String[] args) {
+    System.out.println(partition("order-7", 6) == partition("order-7", 6));    // → true
+    long moved = IntStream.range(0, 10_000)
+            .filter(i -> partition("order-" + i, 6) != partition("order-" + i, 8)).count();
+    System.out.println(moved > 6_000);                                         // → true
+}` },
+    { note: "Going from 6 to 8 partitions moves most keys. New events of an order may then overtake old ones. Plan enough partitions at the start, or make a new topic and move over." } ] },
+  { h: "Which key?", b: [
+    { tb: { hd: ["Key", "Result"], rows: [
+      ["`orderId`", "All events of an order in order, evenly spread. Usually right"],
+      ["`customerId`", "Order for each customer, but one huge customer can overload a partition"],
+      ["`country`", "Bad: few values, one of them very big"],
+      ["None", "Best spread, no order"] ] } } ] },
+  { h: "One partition is too hot", b: [
+    { ul: ["Check whether you need order for the whole key, or only for a smaller part.", "Split the big key: `customer-9#0` to `customer-9#7`.", "Give the giant customer their own topic.", "Keep the partition, but work on different keys in parallel **inside** the consumer."] } ] },
+  { h: "How can order still break?", b: [
+    { ul: ["A failed record goes to a retry topic while the next one goes through.", "The consumer hands records to a thread pool without looking at the key.", "The producer retries without idempotence and with several batches on the way.", "The number of partitions changed."] },
+    { p: "A safety net: put a **version** into each event, and let the reader ignore anything older than what it has." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["How does Kafka choose the partition?", "With a key, by its hash. Without one, it fills a batch for one partition and then moves to another."],
+    ["How do you keep all events of one order in sequence?", "Use the order ID as the key, and process each partition, or at least each key, one after another."],
+    ["What happens to keys if you add partitions?", "The hash result changes, so many keys move and order is lost around the change. Old records stay where they are.", 2],
+    ["How do you handle a hot partition?", "Pick a better key, split the big key into parts, or give the big customer a separate topic.", 2],
+    ["Can you have order for the whole topic?", "Only with one partition, and so with one reader. Usually order per key is all you need.", 2],
+    ["Events arrive out of order anyway. How do you protect the data?", "Store a version or time with the row and update only if the event is newer: `WHERE version < ?`.", 2] ] } ] } ] },
+
+{ id: "kafkaclients", t: "Producer & Consumer Settings", gist: "The handful of settings worth knowing by name.", s: [
+  { h: "Producer", b: [
+    { tb: { hd: ["Setting", "Default (Kafka 4)", "Meaning"], rows: [
+      ["`acks`", "`all`", "How many copies must confirm"],
+      ["`enable.idempotence`", "`true`", "Its own retries do not create doubles"],
+      ["`linger.ms`", "5", "Wait this long to fill a batch"],
+      ["`batch.size`", "16 KB", "Send earlier if this is full"],
+      ["`compression.type`", "`none`", "`lz4` or `zstd` saves a lot of network"],
+      ["`delivery.timeout.ms`", "2 minutes", "After this, the send counts as failed"] ] } },
+    { note: "`send()` returns **before** the record is safe. Without a callback or a check of the future, you never learn about a failure." } ] },
+  { h: "Consumer", b: [
+    { tb: { hd: ["Setting", "Default", "Meaning"], rows: [
+      ["`enable.auto.commit`", "`true`", "Saves the position every 5 seconds, by itself"],
+      ["`auto.offset.reset`", "`latest`", "Where a **new** group starts. `earliest` reads the old ones too"],
+      ["`max.poll.records`", "500", "Records per poll"],
+      ["`max.poll.interval.ms`", "5 minutes", "Longer between polls: you are out of the group"],
+      ["`isolation.level`", "`read_uncommitted`", "Use `read_committed` with transactions"] ] } },
+    { p: "Classic surprise: a new service starts and sees **nothing**. The group is new, `auto.offset.reset` is `latest`, and the events were there before it." } ] },
+  { h: "A safe loop", b: [
+    { cap: "Commit after the work", code: 
+`class Worker {
+    /** Setting: enable.auto.commit=false. One call of the loop. */
+    static int step(Consumer<String, String> in, BiConsumer<String, String> handle) {
+        var records = in.poll(Duration.ofMillis(200));
+        for (var r : records) handle.accept(r.key(), r.value());   // throws: nothing is committed
+        if (!records.isEmpty()) in.commitSync();
+        return records.count();
+    }
+}` },
+    { p: "Crash after the work but before the commit? The records come again. So this is **at least once**, and the handler must be safe to repeat. After an exception, `seek` back to the failed record or restart, because the next `poll` goes on from memory." } ] },
+  { h: "Work in parallel, keep the order per key", b: [
+    { cap: "Same key, same lane", code:
+`class Lanes implements AutoCloseable {
+    private final ExecutorService[] lanes;
+
+    Lanes(int n) {
+        lanes = new ExecutorService[n];
+        Arrays.setAll(lanes, i -> Executors.newSingleThreadExecutor());
+    }
+    Future<?> submit(String key, Runnable work) {
+        return lanes[Math.floorMod(key.hashCode(), lanes.length)].submit(work);
+    }
+    @Override public void close() { for (var l : lanes) l.close(); }     // waits for the rest
+}` },
+    { p: "Commit only after **all** records of the poll are finished. Otherwise a crash can lose the slow ones." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What does `acks=all` mean?", "The leader waits until all in-sync replicas have the record. Together with `min.insync.replicas=2` it survives the loss of one broker."],
+    ["Commit before or after processing?", "After: you may see a record twice. Before: you may lose one. Usually after, with a handler that is safe to repeat."],
+    ["What is wrong with auto commit?", "The position can be saved while work in another thread is still running. A crash then loses those records."],
+    ["`earliest` vs `latest`?", "Where a group without a saved position starts: at the oldest record, or only with new ones."],
+    ["How do you send more records per second?", "Bigger batches, a small `linger.ms`, compression, and more partitions if one is the limit.", 2],
+    ["The group keeps rebalancing. What do you check?", "Time per poll against `max.poll.interval.ms`, long GC pauses, pods that restart. Fewer records per poll often helps.", 2],
+    ["How do you process one partition with many threads?", "Send each key to a fixed thread, and commit only when all records before that position are finished.", 2] ] } ] } ] },
+
+{ id: "kafkaretry", t: "Failures, Retry Topics & Schemas", gist: "One bad record must not stop the line.", s: [
+  { h: "What to do with a failure", b: [
+    { tb: { hd: ["Failure", "Do"], rows: [
+      ["Cannot be read at all (broken JSON)", "Straight to the dead-letter topic"],
+      ["Breaks a business rule", "Dead-letter topic, and tell someone"],
+      ["Other service is down, for all records", "**Pause** and wait. Retry topics would only move the whole load"],
+      ["One record fails for a moment", "A few quick tries, then a retry topic"] ] } },
+    { flow: ["orders", "orders-retry-1m", "orders-retry-10m", "orders-dlt"], cap: "Each stop waits longer. The main topic keeps moving" },
+    { note: "Retry topics **break the order**. If order per key matters, block that partition and retry in place, or park all later events of the same key too." } ] },
+  { h: "A useful dead-letter record", b: [
+    { ul: ["The original key and value, untouched.", "Topic, partition and offset it came from.", "Error text, time, number of tries, version of the app.", "An **alert** when the topic is not empty, and a tool to send records back after the fix."] } ] },
+  { h: "Schemas", b: [
+    { p: "JSON without rules breaks one day. With **Avro** or **Protobuf** and a schema registry, a producer cannot publish a change that breaks the readers." },
+    { tb: { hd: ["Compatibility", "Means", "Update first"], rows: [
+      ["Backward", "New readers can read old data", "Consumers"],
+      ["Forward", "Old readers can read new data", "Producers"],
+      ["Full", "Both", "Any order"] ] } },
+    { p: "Simple rule for all of them: only add or remove fields that have a **default value**." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is a poison pill?", "A record that fails every time. Without a limit on retries it blocks its partition forever."],
+    ["What is a dead-letter topic?", "A side topic for records that could not be processed, so the rest can go on and someone can look at them later."],
+    ["The payment service is down for 20 minutes. What should your consumer do?", "Pause and retry with backoff, because every record would fail. Kafka keeps the records. Do not send thousands to the dead-letter topic.", 2],
+    ["How do you retry without blocking the partition?", "Publish the record to a retry topic with a delay and commit. You lose the order for that key.", 2],
+    ["Backward vs forward compatible?", "Backward: new code reads old data. Forward: old code reads new data.", 2],
+    ["How do you fix records in the dead-letter topic?", "Find the cause, fix the code or data, test with one, then send them back. The handler must be safe to repeat.", 2] ] } ] } ] },
+
+{ id: "kafkasizing", t: "Retention, Compaction & Sizing", gist: "How long, how much, how many partitions, and what lag means.", s: [
+  { h: "What is kept", b: [
+    { tb: { hd: ["Policy", "Keeps", "Use for"], rows: [
+      ["`delete`", "By time (7 days by default) or size", "Events: clicks, orders"],
+      ["`compact`", "At least the **last** value for each key", "State: customer profile, prices"] ] } },
+    { cap: "What compaction leaves", code:
+`record Rec(String key, String value) {}
+
+public static void main(String[] args) {
+    var log = List.of(new Rec("a", "1"), new Rec("b", "1"), new Rec("a", "2"), new Rec("b", null), new Rec("c", "1"));
+    var last = new LinkedHashMap<String, String>();
+    for (Rec r : log) { last.remove(r.key()); last.put(r.key(), r.value()); }
+    last.values().removeIf(Objects::isNull);      // null is a tombstone: delete this key
+    System.out.println(last);                     // → {a=2, c=1}
+}` },
+    { note: "Compaction runs in the background, so for some time you still see old values. A reader must handle that." } ] },
+  { h: "How many partitions?", b: [
+    { cap: "The sum", code:
+`int perSecond = 12_000;            // records at the peak
+int oneConsumer = 800;             // measured, not guessed
+int needed = (int) Math.ceil((double) perSecond / oneConsumer);
+System.out.println(needed);        // → 15
+System.out.println(needed * 2);    // → 30
+
+long bytesPerDay = 3_000L * 1_000 * 86_400;       // 3,000 a second on average, 1 KB each
+System.out.println(bytesPerDay * 7 * 3 / 1_000_000_000_000L + " TB");   // → 5 TB` },
+    { p: "Take some room for growth, because adding partitions later moves keys. But not thousands: each costs files, memory and time when a broker fails. For the disk: 7 days × 3 copies, before compression." } ] },
+  { h: "Consumer lag", b: [
+    { p: "**Lag** is the newest offset minus the committed one. A lag of 10,000 means nothing alone. Ask: is it **growing**, and how many **seconds** behind are we?" },
+    { cap: "How long to catch up?", code:
+`long lag = 1_200_000;
+int in = 3_000, out = 5_000;                                  // per second
+System.out.println(lag / (out - in) / 60 + " minutes");       // → 10 minutes` },
+    { ol: ["Is one partition behind, or all? One: hot key or a stuck record.", "All: did traffic grow, or did the work get slower?", "Look inside the handler: usually one database or HTTP call. Batch it.", "Add consumers, up to the number of partitions."] } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["How long does Kafka keep records?", "By default 7 days, whether read or not. You can set time or size per topic."],
+    ["What is log compaction?", "Kafka keeps at least the newest record for each key. A record with a null value deletes the key."],
+    ["What is consumer lag?", "How far a group is behind the end of the log. Watch whether it grows, and how old the oldest unread record is."],
+    ["How do you choose the number of partitions?", "Peak rate divided by what one consumer can do, plus room for growth. Then check that the brokers can carry it.", 2],
+    ["Lag is growing. What do you do?", "Find out if it is one partition or all, check the slowest call in the handler, batch it, then add consumers up to the partition count.", 2],
+    ["A bug wrote wrong data for two hours. How can Kafka help?", "Fix the code, then replay from a time before the bug, by resetting the offsets of the group. The handler must overwrite, not add.", 2] ] } ] } ] },
+
+{ id: "kafkatools", t: "Connect, Streams & Design Questions", gist: "What is around Kafka, and the scenarios you may be given.", s: [
+  { h: "The tools around it", b: [
+    { terms: [
+      ["Kafka Connect", "Ready-made links to other systems by configuration only: database in, search index out."],
+      ["Debezium", "Reads a database’s change log and publishes every change."],
+      ["Kafka Streams", "A Java library to filter, join and count events inside your own app."],
+      ["Schema registry", "Stores the format of each topic and refuses changes that break readers."],
+      ["MirrorMaker", "Copies topics to another cluster, for example in another region."] ] } ] },
+  { h: "Counting in windows", b: [
+    { cap: "Orders per minute, by event time", code:
+`record Event(long second, String id) {}
+
+public static void main(String[] args) {
+    var events = List.of(new Event(5, "a"), new Event(59, "b"), new Event(61, "c"), new Event(30, "late"));
+    var perMinute = events.stream()
+            .collect(Collectors.groupingBy(e -> e.second() / 60, TreeMap::new, Collectors.counting()));
+    System.out.println(perMinute);        // → {0=3, 1=1}
+}` },
+    { terms: [
+      ["Event time", "When it really happened. Usually what you want."],
+      ["Processing time", "When your program saw it."],
+      ["Tumbling window", "Fixed blocks next to each other: 10:00 to 10:01, 10:01 to 10:02."],
+      ["Hopping window", "Blocks that overlap: the last 5 minutes, moved every minute."],
+      ["Session window", "Ends after a pause in activity."],
+      ["Grace period", "How long you still accept late events."] ] } ] },
+  { h: "Exactly once into a database", b: [
+    { p: "Kafka’s transactions do not cover your database. Two ways that work:" },
+    { ul: ["Save the event ID with a unique key in the same transaction as the change.", "Or save the **offset** in your own database in that transaction, and start from there after a restart."] } ] },
+  { h: "Scenarios", b: [
+    { tb: { hd: ["They say", "You say"], rows: [
+      ["Send 5 million notifications", "Topic per priority, key = user, a rate limit per provider, dead-letter topic"],
+      ["Show orders live on a dashboard", "Events, a streaming count per window, push by WebSocket"],
+      ["Keep search in sync with the database", "Debezium, Kafka, an indexer that overwrites by ID and checks the version"],
+      ["Delay a message by 30 minutes", "Kafka has no such feature. Save it in a table with a due time and let a job publish it"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Kafka Connect vs your own consumer?", "Connect for moving data between known systems without logic. Your own code when there are business rules."],
+    ["Kafka Streams vs a plain consumer?", "Streams gives you joins, windows and saved state. For “read a record, call a service” a plain consumer is simpler.", 2],
+    ["Event time vs processing time?", "Event time is when it happened, processing time is when you saw it. Phones that were offline make the difference big.", 2],
+    ["How do you get exactly-once into PostgreSQL?", "At least once from Kafka, plus a unique event ID or a saved offset in the same database transaction.", 2],
+    ["How do you delay a message in Kafka?", "Not built in. Use a table and a scheduler, a retry topic with pause, or a broker that has delays.", 2],
+    ["How do you put a 20 MB file into Kafka?", "You don’t. Put it into object storage and send the link. The default limit is about 1 MB.", 2] ] } ] } ] },
+{ id: "rediscore", g: "Redis", t: "Redis: Why It Is Fast & Data Types", gist: "One thread, all in memory, and the right type for each job.", s: [
+  { h: "Why is it so fast?", b: [
+    { ul: ["Everything is in **memory**.", "One thread runs the commands, so there are no locks and no thread switches.", "An event loop serves thousands of connections.", "Simple structures, and most commands are O(1) or O(log n)."] },
+    { p: "One command at a time also means that **every single command is atomic**. And that one slow command makes everybody wait. (Newer versions use extra threads for network work, but commands still run one by one.)" } ] },
+  { h: "Which type?", b: [
+    { tb: { hd: ["Type", "Use it for", "Commands"], rows: [
+      ["String", "Cache, counters, locks", "`SET` `GET` `INCR`"],
+      ["Hash", "An object with fields: cart, session", "`HSET` `HGETALL` `HINCRBY`"],
+      ["List", "Simple queue, last 10 items", "`LPUSH` `BRPOP` `LTRIM`"],
+      ["Set", "Unique things, common friends", "`SADD` `SINTER` `SISMEMBER`"],
+      ["Sorted set", "Leaderboard, rate limit, delayed jobs", "`ZADD` `ZRANGE` `ZRANK`"],
+      ["Stream", "Event log with consumer groups", "`XADD` `XREADGROUP` `XACK`"],
+      ["Bitmap", "Yes or no for each user and day", "`SETBIT` `BITCOUNT`"],
+      ["HyperLogLog", "About how many different visitors, in 12 KB", "`PFADD` `PFCOUNT`"],
+      ["Geo", "Shops near me", "`GEOADD` `GEOSEARCH`"] ] } } ] },
+  { h: "Try them", b: [
+    { cap: "redis-cli", l: "redis", code:
+`ZADD board 120 asha 300 ravi 210 meena
+ZRANGE board 0 1 REV WITHSCORES      # → ravi 300 meena 210
+ZREVRANK board asha                  # → 2
+ZINCRBY board 200 asha               # → 320
+
+HSET cart:7 pen 2 book 1
+HINCRBY cart:7 pen 3                 # → 5
+
+SADD java asha ravi
+SADD kafka ravi meena
+SINTER java kafka                    # → ravi
+
+PFADD visits u1 u2 u3 u1
+PFCOUNT visits                       # → 3` } ] },
+  { h: "Redis or Memcached", b: [
+    { tb: { hd: ["", "Redis", "Memcached"], rows: [
+      ["Types", "Many", "Only strings"],
+      ["Survives a restart", "Can", "No"],
+      ["Copies", "Yes", "Not built in"],
+      ["Threads for commands", "One", "Many"] ] } },
+    { p: "You may also hear of **Valkey**, an open-source project that started from Redis 7.2 after a licence change. The everyday commands are the same." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Why is Redis fast although it has one thread?", "Data is in memory, commands are short, there are no locks, and an event loop handles many connections. The network is usually the limit, not the CPU."],
+    ["Which data types do you know?", "String, hash, list, set, sorted set, stream, bitmap, HyperLogLog and geo."],
+    ["How do you build a leaderboard?", "A sorted set: `ZADD` or `ZINCRBY` for the score, `ZRANGE ... REV` for the top, `ZREVRANK` for my place."],
+    ["Redis vs Memcached?", "Redis has data types, persistence and replication. Memcached is a simple cache that uses many threads."],
+    ["Hash or JSON string for an object?", "A hash if you change single fields. A string if you always read and write the whole thing."],
+    ["How does a sorted set work inside?", "A hash table from member to score, plus a skip list sorted by score. Small ones are kept as a compact list.", 2],
+    ["Count unique visitors for 100 million users?", "HyperLogLog: about 12 KB and an error under 1%. If you need exact numbers per user ID, use a bitmap.", 2] ] } ] } ] },
+
+{ id: "redisexpiry", t: "Expiry, Eviction & Memory", gist: "What happens at the end of a TTL, and when memory is full.", s: [
+  { h: "Two different things", b: [
+    { terms: [
+      ["Expiration", "You gave the key a lifetime, and it is over."],
+      ["Eviction", "Memory is full, so Redis throws something out."],
+      ["Lazy deletion", "The key is removed when somebody asks for it after its time."],
+      ["Active cycle", "Several times a second Redis tests random keys with a lifetime and removes the old ones."] ] },
+    { cap: "Lifetimes", l: "redis", code:
+`SET otp:77 4821 EX 300
+TTL otp:77                    # → 300
+SET otp:77 9999
+TTL otp:77                    # → -1
+SET otp:77 1111 KEEPTTL
+TTL missing                   # → -2` },
+    { note: "Look at the second `SET`: it **removed the lifetime**. A classic bug: update a session without `KEEPTTL` or `EX`, and it lives forever." } ] },
+  { h: "When memory is full", b: [
+    { tb: { hd: ["`maxmemory-policy`", "Removes"], rows: [
+      ["`noeviction` (default)", "Nothing. Writes fail with an error"],
+      ["`allkeys-lru`", "Any key not used for long. Good for a pure cache"],
+      ["`allkeys-lfu`", "Any key used rarely. Better if a few keys are always popular"],
+      ["`volatile-lru`", "The same, but only keys with a lifetime"],
+      ["`volatile-ttl`", "Those that would end soonest"] ] } },
+    { p: "Do not keep a cache and important data (locks, queues) in the **same** instance. The cache wants eviction, the other must never lose a key." } ] },
+  { h: "Save memory", b: [
+    { ul: ["Give every cache key a lifetime.", "Short key names, if you have millions.", "Put many small values into one hash.", "Since version 7.4, single fields of a hash can have a lifetime (`HEXPIRE`)."] } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What happens when Redis is full?", "It depends on `maxmemory-policy`. By default writes fail. For a cache, use `allkeys-lru` or `allkeys-lfu`."],
+    ["How does Redis delete expired keys?", "When someone reads them, and with a background task that checks random samples."],
+    ["LRU vs LFU?", "LRU removes what was not used for the longest time. LFU removes what is used least often."],
+    ["What does `TTL` return?", "The seconds left, -1 if the key has no lifetime, -2 if it does not exist."],
+    ["Is the LRU in Redis exact?", "No. It looks at a small random sample and removes the best candidate. That is cheap and good enough.", 2],
+    ["Memory grows although all keys have a TTL. Why?", "Expired keys not found yet, a `SET` that removed the lifetime, fragmentation, or big client buffers. Check `INFO memory` and `--bigkeys`.", 2] ] } ] } ] },
+
+{ id: "rediscache", t: "Cache Bugs Interviewers Love", gist: "Stale data, stampedes, hot keys and big keys.", s: [
+  { h: "Update or delete?", b: [
+    { p: "After a change in the database, **delete** the cache key. Do not write the new value: with two updates at once, the older one can land last and stay." },
+    { flow: ["Update the database", "Commit", "Delete the key", "The next reader fills it"], cap: "Cache-aside: database first, then delete" },
+    { note: "Delete **before** the commit, and a reader can put the old value back. In Spring, do it after the commit with `@TransactionalEventListener`." } ] },
+  { h: "The race that is still left", b: [
+    { ol: ["Reader A misses and reads the **old** value from the database.", "Writer B saves the new value and deletes the key.", "Reader A now writes the **old** value into the cache."] },
+    { p: "Rare, but real. Fixes: a short lifetime, so it heals itself; delete a second time after a moment; or store a version and refuse an older one." } ] },
+  { h: "Stampede: many misses at once", b: [
+    { cap: "One loads, the others wait", code:
+`class OneLoader<K, V> {
+    private final ConcurrentHashMap<K, CompletableFuture<V>> running = new ConcurrentHashMap<>();
+
+    V load(K key, Function<K, V> fromDb) {
+        var mine = new CompletableFuture<V>();
+        var other = running.putIfAbsent(key, mine);
+        if (other != null) return other.join();            // someone is already loading it
+        try {
+            V value = fromDb.apply(key);
+            mine.complete(value);
+            return value;
+        } catch (RuntimeException e) {
+            mine.completeExceptionally(e);
+            throw e;
+        } finally {
+            running.remove(key, mine);
+        }
+    }
+}` },
+    { p: "This works inside one app instance. With 20 instances you have at most 20 loads, which is usually fine. Also add some **random seconds** to each lifetime, so that keys do not end together." } ] },
+  { h: "Hot keys and big keys", b: [
+    { tb: { hd: ["", "Hot key", "Big key"], rows: [
+      ["What", "One key gets a huge share of the reads", "One key holds megabytes or a million items"],
+      ["Hurts", "One node at 100%", "Slow commands, everybody waits"],
+      ["Find", "`redis-cli --hotkeys` (needs an LFU policy)", "`redis-cli --bigkeys`"],
+      ["Fix", "Small local cache in the app, or copies `key:1..8`", "Split it, read with `HSCAN`, delete with `UNLINK`"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Why delete the cache key and not update it?", "Two updates can arrive in the wrong order and leave an old value. Deleting is simple, and the next read loads the truth."],
+    ["What is a cache stampede?", "A popular key ends and thousands of requests hit the database together. Let one load it, let the others wait or use the old value, and add random time to the TTL."],
+    ["Cache penetration?", "Requests for things that do not exist always reach the database. Cache the “not found” for a short time, or check a Bloom filter first."],
+    ["The database is updated but deleting the key fails. What now?", "The cache is wrong until its TTL ends. Retry the delete through a queue or outbox, or use change data capture.", 2],
+    ["How do you handle a hot key?", "A local cache of a second or two in each app, or several copies of the key and a random choice.", 2],
+    ["Why is `DEL` on a big key dangerous?", "It frees everything in the main thread and blocks others. `UNLINK` does it in the background.", 2],
+    ["How would you cache a paged list?", "Cache the IDs of the first pages for a short time, and each item on its own. One item changes, one key is deleted.", 2] ] } ] } ] },
+
+{ id: "redisatomic", t: "Transactions, Lua & Rate Limits", gist: "Several commands as one, and a rate limiter that is correct.", s: [
+  { h: "Four ways to send several commands", b: [
+    { tb: { hd: ["Way", "All together, nobody in between", "Can decide by a value", "Good for"], rows: [
+      ["Pipeline", "No", "No", "Speed: one round trip"],
+      ["`MULTI` / `EXEC`", "Yes", "No", "A few writes together"],
+      ["`WATCH` + `MULTI`", "Yes, or cancelled", "Yes, in your code", "Few clashes"],
+      ["Lua script or function", "Yes", "Yes, on the server", "Check, then act"] ] } },
+    { note: "A Redis transaction has **no rollback**. If the third command fails while running, the first two stay done." } ] },
+  { h: "The bug in the simple counter", b: [
+    { p: "`INCR` and then `EXPIRE`: if the app dies between the two, the counter never ends and the user is blocked forever. Do both in one script." },
+    { cap: "Fixed window, 3 per 60 seconds", l: "redis", code:
+`EVAL "local n = redis.call('INCR', KEYS[1]) if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[2]) end return n <= tonumber(ARGV[1]) and 1 or 0" 1 rl:asha 3 60    # → 1
+TTL rl:asha                          # → 60` },
+    { p: "Weak point: 3 calls at 0:59 and 3 more at 1:01 pass, so 6 in two seconds." } ] },
+  { h: "Sliding window with a sorted set", b: [
+    { cap: "sliding.lua", l: "lua", code:
+`-- KEYS[1] user, ARGV: now (ms), window (ms), limit, unique id
+redis.call('ZREMRANGEBYSCORE', KEYS[1], 0, ARGV[1] - ARGV[2])   -- forget the old ones
+if redis.call('ZCARD', KEYS[1]) >= tonumber(ARGV[3]) then return 0 end
+redis.call('ZADD', KEYS[1], ARGV[1], ARGV[4])
+redis.call('PEXPIRE', KEYS[1], ARGV[2])
+return 1` },
+    { p: "Exact, but it stores one entry per request. For big limits a **token bucket** in a hash (tokens and last time) needs only two numbers." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Is a Redis transaction like one in SQL?", "No. The commands run together without others in between, but there is no rollback."],
+    ["Pipeline vs transaction?", "A pipeline saves round trips, and other clients may come in between. A transaction runs as one block."],
+    ["Why use Lua scripts?", "To read, decide and write in one atomic step on the server, without a round trip in between."],
+    ["How do you build a rate limiter in Redis?", "Simple: `INCR` with `EXPIRE` in one script. Smoother: a sorted set with times, or a token bucket."],
+    ["What does `WATCH` do?", "It cancels the transaction if a watched key was changed by someone else. Then you try again.", 2],
+    ["What is dangerous about Lua scripts?", "They block everything while they run. Keep them short, and never loop over a huge key.", 2],
+    ["If Redis is down, should the rate limiter allow or refuse?", "Usually allow, with a rough local limit, so a cache problem does not stop the business. For logins or paid calls, refuse may be better.", 2] ] } ] } ] },
+
+{ id: "redislock", t: "Distributed Locks", gist: "SET NX, a safe unlock, and why a lock alone is not enough.", s: [
+  { h: "Take it and give it back", b: [
+    { cap: "Lock and unlock", l: "redis", code:
+`SET lock:job a7f3 NX PX 30000        # → OK
+SET lock:job b9c1 NX PX 30000        # → (nil)
+
+EVAL "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end" 1 lock:job b9c1    # → 0
+EVAL "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end" 1 lock:job a7f3    # → 1` },
+    { ul: ["`NX`: only if nobody has it.", "`PX`: ends by itself if you crash.", "**Random value:** so you delete only your own lock. A plain `DEL` could remove the lock of the next owner."] } ] },
+  { h: "The pause problem", b: [
+    { ol: ["A takes the lock for 30 seconds.", "A stops for 40 seconds (long GC, slow network).", "The lock ends. B takes it and writes.", "A wakes up, thinks it still has the lock, and writes too."] },
+    { p: "No lock with a time limit can prevent this alone. The storage must help: each owner gets a growing number, a **fencing token**, and the storage refuses an older one." },
+    { cap: "Fencing", code:
+`class Store {
+    private long newest = 0;
+    private String value = "";
+
+    synchronized boolean write(long token, String v) {
+        if (token < newest) return false;          // someone newer was already here
+        newest = token;
+        value = v;
+        return true;
+    }
+
+    public static void main(String[] args) {
+        var s = new Store();
+        System.out.println(s.write(34, "from B"));     // → true
+        System.out.println(s.write(33, "from A"));     // → false
+        System.out.println(s.value);                   // → from B
+    }
+}` } ] },
+  { h: "Do you need one at all?", b: [
+    { tb: { hd: ["Goal", "Better idea"], rows: [
+      ["Do not sell the last seat twice", "A unique constraint or a conditional update in the database"],
+      ["Do not run a job twice", "A lock is fine, plus a job that is safe to repeat"],
+      ["Handle each message once", "An inbox table"],
+      ["Only one leader", "Kubernetes lease, ZooKeeper or etcd"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["How do you make a lock with Redis?", "`SET key random NX PX 30000`. To unlock, a script deletes it only if the value is still yours."],
+    ["Why a random value in the lock?", "Your lock may have ended and belong to someone else now. The value proves whose it is."],
+    ["Why must a lock have a time limit?", "Otherwise a crash leaves it locked forever."],
+    ["The work takes longer than the lock. What do you do?", "Extend it while you work, like the watchdog in Redisson. For real safety also use a fencing token.", 2],
+    ["What is Redlock, and why is it debated?", "You take the lock on most of several independent servers. Critics say that clocks and long pauses can still break it, so do not rely on it alone when data must be right.", 2],
+    ["The Redis primary dies right after giving a lock. What can happen?", "Copying is asynchronous, so the new primary may not know the lock, and a second client gets it.", 2] ] } ] } ] },
+
+{ id: "redisha", t: "Persistence, Replicas & Cluster", gist: "RDB, AOF, Sentinel, hash slots and what you can lose.", s: [
+  { h: "Save to disk", b: [
+    { tb: { hd: ["", "RDB snapshot", "AOF log"], rows: [
+      ["Saves", "Everything, every few minutes", "Each write"],
+      ["You can lose", "Minutes", "About 1 second (`everysec`)"],
+      ["File", "Small", "Larger, rewritten from time to time"],
+      ["Restart", "Quick", "Slower"] ] } },
+    { p: "Use **both** if the data matters. For a snapshot Redis forks. Because of copy-on-write, memory can grow for a while, so leave some room." } ] },
+  { h: "Stay up", b: [
+    { tb: { hd: ["", "Sentinel", "Cluster"], rows: [
+      ["Solves", "Automatic failover", "Failover **and** more data than one server holds"],
+      ["Data", "All on one primary, with copies", "Split over several primaries"],
+      ["Client", "Asks Sentinel who is primary", "Must understand the cluster"],
+      ["Commands with many keys", "All fine", "Only if the keys are in the same slot"] ] } },
+    { note: "Copying is **asynchronous**. A write that was confirmed can be lost if the primary dies at the wrong moment. So do not make Redis the only home of money." } ] },
+  { h: "Hash slots", b: [
+    { p: "A cluster has **16,384 slots**. The slot is CRC16(key) mod 16384, and each primary owns a part. Only the text inside `{ }` is used, if there is one, so you can keep keys together:" },
+    { cap: "Keys that stay together", l: "redis", code:
+`CLUSTER KEYSLOT user:7                 # → 2780
+CLUSTER KEYSLOT {user:7}:cart          # → 2780
+CLUSTER KEYSLOT {user:7}:orders        # → 2780` } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["RDB vs AOF?", "RDB is a snapshot now and then: small and quick to load. AOF writes each change: you lose about a second at most."],
+    ["Is Redis a database or a cache?", "It can be both. With AOF and replicas it is quite safe, but it can lose the last writes, so keep critical data somewhere else too."],
+    ["Sentinel vs Cluster?", "Sentinel gives failover for one data set. Cluster also splits the data over several servers."],
+    ["What are hash tags?", "The part in `{ }` decides the slot, so related keys land on the same server and can be used in one script.", 2],
+    ["What does `CROSSSLOT` mean?", "Your command uses keys from different slots. Use a hash tag, or send separate commands.", 2],
+    ["Why can memory double during a snapshot?", "The child shares pages with the parent. Each page that changes in this time is copied. With many writes, that is a lot.", 2] ] } ] } ] },
+
+{ id: "redisops", t: "Pub/Sub, Streams & Production Tips", gist: "Messages in Redis, and commands that can stop your site.", s: [
+  { h: "Three ways to send messages", b: [
+    { tb: { hd: ["", "Pub/Sub", "List", "Stream"], rows: [
+      ["Reader was offline", "Message is lost", "It waits", "It waits"],
+      ["Several readers", "All get it", "One gets it", "Both ways, with groups"],
+      ["Confirmation", "No", "No, unless you build it", "Yes, `XACK`"],
+      ["Use for", "Live hints: “clear your cache”", "Simple jobs", "Small event flows without Kafka"] ] } },
+    { cap: "A stream with a group", l: "redis", code:
+`XADD jobs 1-1 type email
+XGROUP CREATE jobs workers 0
+XREADGROUP GROUP workers w1 COUNT 1 STREAMS jobs >    # → jobs 1-1 type email
+XPENDING jobs workers - + 10 w1                       # still open, until:
+XACK jobs workers 1-1                                 # → 1` } ] },
+  { h: "Dangerous commands", b: [
+    { tb: { hd: ["Do not", "Because", "Use"], rows: [
+      ["`KEYS *`", "Walks through all keys and blocks everyone", "`SCAN`"],
+      ["`HGETALL` on a huge hash", "Slow and big", "`HSCAN` or `HMGET`"],
+      ["`DEL` on a huge key", "Blocks while it frees memory", "`UNLINK`"],
+      ["`FLUSHALL`", "Everything is gone", "Rights per user (ACL)"],
+      ["`MONITOR` for long", "Costs a lot of speed", "`SLOWLOG GET`"] ] } } ] },
+  { h: "“Redis is slow”", b: [
+    { ol: ["`SLOWLOG GET 10`: which commands take long?", "`INFO`: memory, evictions, hit rate, connected clients.", "Swap or a snapshot running at that time?", "One node hot, the others idle?", "Is it really Redis? Look at the **pool** in your app and the size of the values."] },
+    { cap: "Hit rate", code:
+`long hits = 9_400, misses = 600;                       // keyspace_hits, keyspace_misses
+System.out.println(100 * hits / (hits + misses) + "%");  // → 94%` } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Pub/Sub vs Streams?", "Pub/Sub forgets: who is not connected gets nothing. Streams keep the entries and have groups and confirmation."],
+    ["Why is `KEYS` bad in production?", "It checks every key in the one thread that serves all clients. `SCAN` does it in small steps."],
+    ["Redis Streams or Kafka?", "Streams for small to medium flows if you already run Redis. Kafka for big volume, long history and many teams."],
+    ["How do you store sessions in Redis?", "A hash or string per session ID with a lifetime that is renewed on use. All app servers can then read it."],
+    ["What if a stream worker dies before `XACK`?", "The entry stays in the pending list. Another worker takes it over with `XAUTOCLAIM` after some time.", 2],
+    ["Which Redis numbers do you watch?", "Memory against the limit, evictions, hit rate, latency, slow commands, connected clients and replication lag.", 2] ] } ] } ] },
+];
+
+// Quiz questions of their own: { topic id: [[question, right answer, wrong, wrong, wrong]] }.
+const QUIZ = {
+talking: [["The user must see the answer before going on. Which style?", "A synchronous call", "An event", "A nightly job", "A message with a delay"],
+  ["Five services in a row, each up 99.9%. Together about…", "99.5%", "99.9%", "99.99%", "95%"],
+  ["What must never change in a protobuf message?", "The number of a field", "The name of a field", "The order in the file", "The comments"]],
+failures: [["The breaker is open. What happens to a call?", "It fails at once or uses the fallback", "It waits in a queue", "It is sent twice", "It goes to the database"],
+  ["Which error should you retry?", "503", "400", "401", "404"],
+  ["Three layers retry three times each. How many calls can reach the last service?", "27", "9", "3", "6"],
+  ["What does a bulkhead limit?", "How many calls to one neighbour run at once", "The size of a message", "The number of errors", "The time of one call"]],
+idempotency: [["Who creates the idempotency key?", "The client, once for each intention", "The database", "The load balancer", "The server, for each request"],
+  ["What stops two fast clicks from paying twice?", "A unique constraint on the key", "A SELECT before the INSERT", "A longer timeout", "A disabled button alone"],
+  ["Why an outbox table?", "Saving data and sending an event become one transaction", "It makes Kafka faster", "It replaces the consumer", "It encrypts events"]],
+kafkakeys: [["All events of one order must stay in order. What do you do?", "Use the order ID as the key", "Use no key", "Use the time as the key", "Add more consumers"],
+  ["You go from 6 to 8 partitions. What changes?", "Many keys now go to another partition", "Old records are moved", "Nothing", "All consumers stop for good"],
+  ["Which is the worst key for even load?", "Country", "Order ID", "User ID", "Random UUID"]],
+kafkaclients: [["A new consumer group sees no old records. Why?", "`auto.offset.reset` is `latest`", "The topic is compacted", "`acks` is `all`", "There are too many partitions"],
+  ["Commit after the work, then a crash before the commit. Result?", "The records come again", "The records are lost", "The topic is locked", "The offset jumps to the end"],
+  ["What removes a slow consumer from its group?", "Too much time between two polls", "Too many partitions", "Compression", "A long key"]],
+kafkaretry: [["A record contains broken JSON. Where to?", "Straight to the dead-letter topic", "Retry forever", "Back to the producer", "Skip it silently"],
+  ["The payment service is down for everyone. What should the consumer do?", "Pause and try again later", "Send all records to the dead-letter topic", "Commit and go on", "Delete the topic"],
+  ["What do you lose with retry topics?", "Order for that key", "The original record", "All offsets", "The schema"]],
+kafkasizing: [["What does compaction keep?", "At least the newest record for each key", "The first record for each key", "The last 7 days", "Only small records"],
+  ["Lag is 1.2 million, 3,000 in and 5,000 out per second. Time to catch up?", "10 minutes", "4 minutes", "1 hour", "Never"],
+  ["12,000 records a second, one consumer does 800. Fewest partitions?", "15", "8", "12", "80"]],
+rediscore: [["Which type fits a leaderboard?", "Sorted set", "List", "Hash", "Bitmap"],
+  ["About how many different visitors, in very little memory?", "HyperLogLog", "Set", "Stream", "String"],
+  ["Why does one slow command hurt everyone?", "Commands run one after another in one thread", "It locks the disk", "It clears the cache", "It closes all connections"]],
+rediscache: [["The database was updated. What do you do with the cache key?", "Delete it after the commit", "Delete it before the update", "Write the new value first", "Nothing, ever"],
+  ["A popular key ends and thousands of requests hit the database. Name?", "Stampede", "Penetration", "Eviction", "Failover"],
+  ["How do you remove a key with a million items?", "UNLINK", "DEL", "KEYS", "FLUSHALL"]],
+redisatomic: [["What does a Redis transaction not have?", "Rollback", "Order", "More than one command", "Writes"],
+  ["Check a value and then write, in one atomic step on the server. How?", "A Lua script", "A pipeline", "Two clients", "SCAN"],
+  ["`INCR`, then a crash before `EXPIRE`. What happens?", "The counter never ends", "The counter is deleted", "Redis stops", "The value is negative"]],
+redislock: [["Why store a random value in the lock?", "To delete only your own lock", "To make it faster", "To encrypt it", "To sort the owners"],
+  ["What protects the data after a long pause of the owner?", "A fencing token", "A longer key", "More replicas", "`DEL`"],
+  ["Do not sell the last seat twice. What is simplest?", "A constraint in the database", "Redlock on five servers", "A lock without a time limit", "A sleep"]],
+redisha: [["How many hash slots does a cluster have?", "16,384", "1,024", "65,536", "256"],
+  ["Which keys share a slot?", "{user:7}:cart and {user:7}:orders", "user:7:cart and user:8:cart", "cart{1} and cart{2}", "a:1 and b:1"],
+  ["AOF with `everysec`: how much can you lose?", "About a second of writes", "Nothing", "About an hour", "Everything"]],
+redisops: [["A subscriber was offline. Where is its message lost?", "Pub/Sub", "Streams", "Kafka", "A list"],
+  ["What do you use in place of `KEYS *`?", "SCAN", "HGETALL", "MONITOR", "FLUSHALL"],
+  ["Which command confirms a stream entry?", "XACK", "XADD", "XLEN", "EXEC"]],
+};
+
+// Topic map: [category, { where: "topic|topic" }]. "hld#caching" points to the topic caching in the hld guide, no # means this guide.
+const MAP = [
+["Microservices: design", { splitting: "Monolith vs microservices|Strangler fig|Splitting a database", borders: "Bounded context|Database per service|API composition|N+1 calls", talking: "Sync vs async|REST vs gRPC|Backend for frontend|Event design", "hld#microservices": "Service discovery|Service mesh", "hld#edge": "API gateway", "spring-boot#cloud": "Spring Cloud tools" }],
+["Microservices: reliability", { failures: "Timeouts|Retry storm|Circuit breaker|Bulkhead", sagacode: "Saga orchestrator|Compensation|Stuck sagas", idempotency: "Idempotency key|Outbox table|Inbox", running: "API versioning|mTLS|Distributed tracing|Contract tests", "hld#sagas": "CQRS|Event sourcing", "hld#delivery": "At least once, exactly once", "hld#resilience": "Rate limiting algorithms", "hld#observability": "SLO and alerts" }],
+["Kafka", { kafkacore: "Topics, partitions, offsets|Consumer groups|Kafka vs RabbitMQ|Share groups", kafkakeys: "Partitioning by key|Ordering|Hot partitions", kafkaclients: "acks|linger and batches|Offset commit|auto.offset.reset", kafkaretry: "Retry topics|Dead-letter topic|Schema compatibility", kafkasizing: "Retention|Compaction|Number of partitions|Consumer lag", kafkatools: "Kafka Connect|Kafka Streams|Windows|Exactly once to a database", "java#kafkadeep": "ISR|Rebalancing|Transactions", "spring-boot#kafka": "Kafka with Spring", "java#rabbitmq": "RabbitMQ" }],
+["Redis", { rediscore: "Data types|Single thread|Redis vs Memcached", redisexpiry: "TTL|Eviction policies|LRU vs LFU", rediscache: "Cache-aside|Stampede|Hot key|Big key", redisatomic: "MULTI and EXEC|Lua|Rate limiter", redislock: "Distributed lock|Redlock|Fencing token", redisha: "RDB and AOF|Sentinel|Cluster and hash slots", redisops: "Pub/Sub|Streams|SCAN vs KEYS", "hld#caching": "Caching patterns", "hld#cachefail": "When caches fail", "spring-boot#background": "Cache with Spring" }],
+];
+
+const TITLES = {"hld#cachefail": "When Caches Fail & Redis", "hld#caching": "Caching Patterns", "hld#delivery": "Delivery, Retries & Outbox", "hld#edge": "CDN, Proxies & API Gateway", "hld#microservices": "Microservices", "hld#observability": "Observability & SLOs", "hld#resilience": "Resilience & Rate Limiting", "hld#sagas": "Sagas, CQRS & Event Sourcing", "java#kafkadeep": "Kafka: Replicas, Rebalances, Transactions", "java#rabbitmq": "RabbitMQ", "spring-boot#background": "Caching, Async & HTTP Clients", "spring-boot#cloud": "Spring Cloud: Many Services", "spring-boot#kafka": "Kafka in Code"};   // topic names in the other guides
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+const plain = s => String(s).replace(/\*\*|`/g, "");
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement, stage = $("#stage"), side = $("#side"), q = $("#q");
+T.forEach((t, i) => { t.i = i; t.h = (212 + i * 47) % 360; });
+
+const LANG = {                                        // tiny highlighters: [comments, text, numbers, special, keywords]
+  java: [/\/\/[^\n]*|\/\*[\s\S]*?\*\//, /"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)'/, /\b\d[\d_]*(?:\.\d+)?L?\b/, /@(?!interface)[A-Z]\w*/,
+         /@interface\b|\b(?:abstract|boolean|break|case|catch|class|continue|default|do|double|else|enum|extends|false|final|finally|for|if|implements|import|instanceof|int|interface|long|new|null|package|private|protected|public|record|return|static|super|switch|this|throw|throws|true|try|var|void|while)\b/],
+  prop: [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"|\$\{[^}\n]*\}/, /(?<=[=:]\s?)\d[\d.]*\b/, /\btrue\b|\bfalse\b/, /^[ \t]*[\w.\[\]-]+(?==|:(?:\s|$))/],
+  sh:   [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"|'[^'\n]*'/, /(?!)/, /(?<=\s)-{1,2}[A-Za-z][\w.\-]*/, /^[ \t]*(?:FROM|WORKDIR|COPY|USER|EXPOSE|ENTRYPOINT|curl|java|\.\/mvnw)\b|(?<=\s)java(?= -)/],
+  sql:  [/--[^\n]*/, /'[^'\n]*'/, /\b\d+\b/, /(?!)/, /\b(?:SELECT|FROM|WHERE|LIMIT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|ON|CONFLICT|DO|NOTHING|BEGIN|COMMIT|FOR|SKIP|LOCKED|ORDER|INDEX|UNIQUE|AND|IN|IS|EXPLAIN|TEXT|TIMESTAMPTZ|CREATE|TABLE|PRIMARY|KEY|NOT|NULL|CHECK|GENERATED|BY|DEFAULT|AS|IDENTITY|BIGINT|VARCHAR|NUMERIC|INTEGER|UUID)\b/],
+  xml:  [/<!--[\s\S]*?-->/, /"[^"\n]*"/, /(?!)/, /(?!)/, /<\/?[\w.\-]+|\/?>/],
+  c:    [/\/\/[^\n]*|\/\*[\s\S]*?\*\//, /"(?:[^"\\\n]|\\.)*"|<\w[\w\/]*\.h>/, /\b\d+\b/, /^#\w+/, /\b(?:int|char|void|return|if|else|for|while|struct|sizeof)\b/],
+  redis: [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"/, /(?<=\s)\d+\b/, /(?!)/, /^[A-Z]{2,}\b/],
+  lua:  [/--[^\n]*/, /'[^'\n]*'/, /\b\d+\b/, /\b(?:KEYS|ARGV)\b/, /\b(?:if|then|else|end|return|local|and|or|not)\b/],
+  txt:  [/(?:^|(?<=\s))\/\/[^\n]*/, /(?!)/, /(?!)/, /(?!)/, /(?!)/],
+  http: [/(?!)/, /"[^"\n]*"/, /\b\d+(?:\.\d+)?\b/, /\b(?:GET|POST|PUT|PATCH|DELETE)\b|HTTP\/1\.1/, /^[A-Z][A-Za-z\-]+(?=: )/],
+};
+const LRE = Object.fromEntries(Object.entries(LANG).map(([k, a]) => [k, new RegExp(a.map(r => `(${r.source})`).join("|"), "gm")]));
+function hl(src, lang) {
+  const re = LRE[lang] || LRE.java; re.lastIndex = 0;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(src.slice(last, m.index)); last = re.lastIndex;
+    out += `<i class="${m[1] ? "c" : m[2] ? "s" : m[3] ? "n" : m[4] ? "t" : "k"}">${esc(m[0])}</i>`;
+  }
+  return out + esc(src.slice(last));
+}
+// ---------- study items (drive the quiz and the flashcards) ----------
+const ITEMS = [], seen = new Set();
+function add(it) { const k = [it.ti, it.kind, it.cue, it.right].join("|"); if (!seen.has(k)) { seen.add(k); ITEMS.push(it); } }
+const QA = [];                                        // rows for the interview page
+T.forEach(t => t.s.forEach((sec, si) => sec.b.forEach(b => {
+  if (b.tb && b.tb.term) b.tb.rows.forEach(r => add({ ti: t.i, kind: b.tb.kind || "term", cue: plain(r[1]), right: plain(r[0]), front: plain(r[0]), back: plain(r[1]), k: b.tb.k || "Which one is this?" }));
+  if (b.terms) b.terms.forEach(([term, def]) => add({ ti: t.i, kind: "term", cue: plain(def), right: plain(term), front: plain(term), back: plain(def), k: "Which term is this?" }));
+  if (b.pat) add({ ti: t.i, kind: "pat", cue: plain(b.pat.use), right: b.pat.t, front: b.pat.t, back: plain(b.pat.use), k: "What would you use?" });
+  if (b.qa) b.qa.forEach(([ask, ans, lv]) => { QA.push({ ti: t.i, ask, ans, lv });
+    add({ ti: t.i, kind: "qa", cue: plain(ask), right: plain(ans), front: plain(ask), back: plain(ans), k: "Interview question" }); });
+})));
+T.forEach(t => (QUIZ[t.id] || []).forEach(([ask, right, ...wrong]) => add({ ti: t.i, kind: "mcq", cue: plain(ask), right: plain(right), wrong: wrong.map(plain), k: "Pick the best answer" })));
+const inTopic = (it, ti) => it.ti === ti;
+const count = ti => ITEMS.filter(it => it.kind !== "mcq" && inTopic(it, ti)).length;
+function qaList(rows, openQ) {
+  const w = el("div", "qas");
+  rows.forEach(([ask, ans, lv], i) => { const d = el("details", "qa", `<summary><span>${md(ask)}</span>${lv ? `<b class="lv">SDE-2</b>` : ""}</summary><p>${md(ans)}</p>`); d.open = i === openQ; w.append(d); });
+  return w;
+}
+
+// ---------- progress ----------
+let done = new Set(store.get("microservices-revision-done", []));
+function showProgress() {
+  const n = T.filter(t => done.has(t.id)).length, m = $("#m-rev");
+  m.querySelector("b").textContent = `${n}/${T.length}`; m.querySelector("i").style.setProperty("--w", n / T.length * 100 + "%");
+  $("#best").textContent = "🔥 best " + store.get("microservices-revision-best", 0);
+  $$("[data-topic]").forEach(e => e.classList.toggle("done", done.has(e.dataset.topic)));
+  $$(".hero .mark").forEach(b => { const on = done.has(b.dataset.id); b.classList.toggle("is", on); b.textContent = on ? "✓ Revised" : "Mark as revised"; });
+}
+function toggleDone(id, at) {
+  done.has(id) ? done.delete(id) : done.add(id);
+  store.set("microservices-revision-done", [...done]); showProgress();
+  if (done.has(id) && at) { const r = at.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, done.size === T.length ? 60 : 18); }
+}
+function burst(x, y, n = 16) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const b = el("i", "bit"); b.style.cssText = `left:${x}px;top:${y}px;background:hsl(${Math.random() * 360} 80% 58%)`;
+    document.body.append(b);
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110;
+    b.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
+               { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 60}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }],
+              { duration: 700 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => b.remove();
+  }
+}
+
+// ---------- rendering ----------
+function codeFig(src, cap, lang) {
+  const f = el("figure", "code"), c = el("figcaption", "", esc(cap || "Java")), b = el("button", "", "Copy");
+  b.onclick = () => { const ok = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); };
+    navigator.clipboard ? navigator.clipboard.writeText(src).then(ok, () => b.textContent = "Select & copy") : (b.textContent = "Select & copy"); };
+  c.append(b); f.append(c, el("pre", "hid", hl(src, lang)));
+  return f;
+}
+function table(tb) {
+  const mono = tb.mono || [], wide = tb.hd.length > 1, lab = j => tb.hd.length > 2 && !tb.term && tb.hd[j] ? ` data-l="${esc(tb.hd[j])}"` : "";
+  const w = el("div", "tbl"), t = el("table", wide ? "stack" : "");
+  t.innerHTML = `<thead><tr>${tb.hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` + tb.rows.map(r => "<tr>" + r.map((v, j) =>
+    mono.includes(j) ? `<td${j ? ` class="wide"${lab(j)}` : ""}><code>${esc(v)}</code></td>`
+    : `<td${j ? ` class="wide"${lab(j)}` : ""}>${j && tb.term ? `<span class="hid">${md(v)}</span>` : md(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  w.append(t); return w;
+}
+const flowFig = (steps, cap) => el("figure", "flow", `<ol>${steps.map(x => `<li><span>${md(x)}</span></li>`).join("")}</ol>` + (cap ? `<figcaption>${md(cap)}</figcaption>` : ""));
+const sayFig = b => el("figure", "say" + (b.bad ? " bad" : ""), `<figcaption>${esc(b.cap || (b.bad ? "Weak answer" : "Sample answer"))}</figcaption><blockquote class="hid">${md(b.say)}</blockquote>`);
+function block(b) {
+  if (b.flow) return flowFig(b.flow, b.cap);
+  if (b.say) return sayFig(b);
+  if (b.p) return el("p", "", md(b.p));
+  if (b.note) return el("p", "note", md(b.note));
+  if (b.sub) return el("h4", "", md(b.sub));
+  if (b.ul) return el("ul", "", b.ul.map(x => `<li>${md(x)}</li>`).join(""));
+  if (b.ol) return el("ol", "", b.ol.map(x => `<li>${md(x)}</li>`).join(""));
+  if (b.code) return codeFig(b.code, b.cap, b.l);
+  if (b.qa) return qaList(b.qa, openQ);
+  if (b.tb) return table(b.tb);
+  if (b.terms) return el("dl", "terms", b.terms.map(([k, v]) => `<dt>${md(k)}</dt><dd><span class="hid">${md(v)}</span></dd>`).join(""));
+  if (b.pat) {
+    const p = b.pat, a = el("article", "pat");
+    a.append(el("h4", "", esc(p.t) + (p.for ? `<small>${esc(p.for)}</small>` : "")));
+    if (p.p) a.append(el("p", "", md(p.p)));
+    if (p.use) a.append(el("p", "use", `<b>Use case</b><span class="hid">${md(p.use)}</span>`));
+    if (p.ol) a.append(el("ol", "", p.ol.map(x => `<li>${md(x)}</li>`).join("")));
+    if (p.code) a.append(codeFig(p.code, p.cap, p.l));
+    return a;
+  }
+  return el("div");
+}
+const CREDIT = `<p class="credit">Designed by Priyanshu Chouhan</p><p class="credit" style="margin-top:8px;font-size:12px">This page uses Google Analytics and Microsoft Clarity to see how it is used. <button type="button" data-analytics-choices style="padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:650;text-decoration:underline;cursor:pointer">Analytics choices</button></p>`;
+
+function renderSide(cur) {
+  side.innerHTML = `<a href="#" class="plain${cur === "home" ? " on" : ""}"><span class="no">▦</span>All topics</a>
+    <a href="#topic-map" class="plain${cur === "topic-map" ? " on" : ""}"><span class="no">→</span>Topic map</a>
+    <a href="#interview" class="plain${cur === "interview" ? " on" : ""}"><span class="no">Q</span>Interview Q&amp;A</a><hr>` +
+    T.map(t => `${t.g ? `<p class="lbl">${t.g}</p>` : ""}<a href="#${t.id}" class="hue${cur === t.id ? " on" : ""}" style="--h:${t.h}" data-topic="${t.id}">
+      <span class="no">${String(t.i + 1).padStart(2, "0")}</span>${esc(t.t)}<span class="tk">✓</span></a>`).join("");
+  const on = $("a.on", side); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+}
+function renderHome() {
+  const w = el("div", "wrap"); w.style.maxWidth = "1100px";
+  w.append(el("p", "tip", "Pick a topic to revise it, then answer its interview questions out loud before opening them. Tick the circle once the topic sticks. <b>Hide answers</b> blurs every definition and code block so you can test yourself first. Questions tagged <b>SDE-2</b> go deeper: for SDE-1, know the others first. In the code, <b>// →</b> or <b># →</b> shows what a line gives back."),
+    Object.assign(el("a", "btn jump", `${QA.length} interview questions →`), { href: "#interview" }));
+  const g = el("div", "grid");
+  T.forEach(t => {
+    const a = el("a", "tile hue"); a.href = "#" + t.id; a.dataset.topic = t.id; a.style.cssText = `--h:${t.h};--i:${t.i}`;
+    a.innerHTML = `<span class="no">${String(t.i + 1).padStart(2, "0")}</span><span class="t">${esc(t.t)}</span>
+      <span class="gist">${esc(t.gist)}</span><span class="meta">${count(t.i)} cards</span>`;
+    const tk = el("button", "tick", "✓"); tk.title = "Mark as revised"; tk.setAttribute("aria-label", `Mark ${t.t} as revised`);
+    tk.onclick = e => { e.preventDefault(); e.stopPropagation(); toggleDone(t.id, tk); };
+    a.append(tk); g.append(a);
+  });
+  w.append(g); w.insertAdjacentHTML("beforeend", CREDIT);
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+let spy = null, openQ = -1;
+function renderTopic(t, jump) {
+  const w = el("div", "wrap");
+  w.append(Object.assign(el("a", "back", "← All topics"), { href: "#" }));
+  const hero = el("section", "hero");
+  hero.innerHTML = `<div class="txt"><div class="no">Topic ${String(t.i + 1).padStart(2, "0")} of ${T.length}</div><h2>${esc(t.t)}</h2><p>${esc(t.gist)}</p></div>
+    <div class="acts"><button class="btn mark" data-id="${t.id}"></button>${count(t.i) ? `<button class="btn" data-go="quiz">▶ Quiz</button><button class="btn" data-go="cards">Flashcards</button>` : ""}</div>`;
+  hero.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    b.dataset.go === "quiz" ? openGame() : b.dataset.go === "cards" ? openCards() : toggleDone(t.id, b); };
+  w.append(hero);
+  const chips = el("div", "chips"); w.append(chips);
+  t.s.forEach((sec, si) => {
+    const s = el("section", "sec"); s.id = "s-" + si;
+    s.append(el("h3", "", `<span>${si + 1}</span>${esc(sec.h)}`));
+    sec.b.forEach(b => s.append(block(b)));
+    w.append(s);
+    const c = el("button", "", esc(sec.h)); c.onclick = () => s.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    chips.append(c);
+  });
+  const prev = T[t.i - 1], next = T[t.i + 1], nav = el("div", "nav2");
+  nav.innerHTML = (prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.t)}</a>` : "<span style='flex:1'></span>") +
+                  (next ? `<a class="next" href="#${next.id}"><small>Next →</small>${esc(next.t)}</a>` : `<a class="next" href="#"><small>Done →</small>All topics</a>`);
+  w.append(nav); w.insertAdjacentHTML("beforeend", CREDIT);
+  stage.replaceChildren(w); stage.className = "hue"; stage.style.setProperty("--h", t.h); stage.scrollTop = 0;
+  spy = () => { const top = stage.getBoundingClientRect().top + 70; let on = 0;
+    $$(".sec", w).forEach((s, i) => { if (s.getBoundingClientRect().top <= top) on = i; });
+    if (chips.children[on].classList.contains("on")) return;
+    [...chips.children].forEach((c, i) => c.classList.toggle("on", i === on));
+    chips.scrollLeft = chips.children[on].offsetLeft - 40; };
+  spy();
+  if (jump != null) { const s = $("#s-" + jump, w); if (s) { s.scrollIntoView({ block: "start" }); s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 1400); } }
+}
+stage.addEventListener("scroll", () => spy && spy(), { passive: true });
+
+const GUIDES = { dsa: "DSA", sql: "SQL", "spring-boot": "Spring Boot", hld: "HLD", lld: "LLD", java: "Java", os: "Operating Systems", networks: "Networks", dbms: "DBMS", hr: "HR", microservices: "Microservices", testing: "Testing" };
+let only = "all";
+function renderMap() {
+  const w = el("div", "wrap"), n = [0, 0];
+  const secs = MAP.map(([cat, o], i) => {
+    const rows = Object.entries(o).map(([k, v]) => { const [g, id] = k.split("#"), names = v.split("|"); n[id ? 1 : 0] += names.length;
+      const t = id ? null : T.find(x => x.id === g);
+      return { ext: !!id, names, href: id ? `../${g}-quick-revision/#${id}` : "#" + g, to: id ? GUIDES[g] + ": " + TITLES[k] : t.t }; })
+      .filter(x => only === "all" || x.ext === (only === "other"));
+    if (!rows.length) return null;
+    const s = el("section", "sec hue", `<h3><span>${i + 1}</span>${esc(cat)}</h3>`); s.style.setProperty("--h", (212 + i * 47) % 360);
+    s.append(el("dl", "terms map", rows.map(x => `<dt><a href="${x.href}"${x.ext ? ' class="ext"' : ""}>${esc(x.to)}${x.ext ? " ↗" : ""}</a></dt><dd>${x.names.map(esc).join(", ")}</dd>`).join("")));
+    return s;
+  }).filter(Boolean);
+  w.append(el("h2", "view", "Topic map"), el("p", "tip", `${n[0] + n[1]} topics for microservices, Kafka and Redis. <b>${n[0]}</b> are explained in this guide. The other <b>${n[1]}</b> are already in a sister guide, so they are linked and not repeated here.`));
+  const f = el("div", "filter");
+  [["all", "All"], ["here", "In this guide"], ["other", "In other guides"]].forEach(([k, label]) => { const b = el("button", k === only ? "on" : "", label); b.onclick = () => { only = k; renderMap(); }; f.append(b); });
+  w.append(f, ...secs);
+  const keep = stage.dataset.view === "topic-map" ? stage.scrollTop : 0;
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = keep;
+}
+let level = "all";
+function renderInterview() {
+  const w = el("div", "wrap");
+  w.append(el("h2", "view", "Interview questions"), el("p", "tip", `${QA.length} questions. Say your answer out loud first, then tap to compare.`));
+  const lv = { all: x => true, one: x => !x.lv, two: x => x.lv }, f = el("div", "filter");
+  [["all", "All"], ["one", "SDE-1"], ["two", "SDE-2"]].forEach(([k, label]) => { const b = el("button", k === level ? "on" : "", `${label} ${QA.filter(lv[k]).length}`); b.onclick = () => { level = k; renderInterview(); }; f.append(b); });
+  w.append(f);
+  T.forEach(t => {
+    const rows = QA.filter(x => x.ti === t.i && lv[level](x)); if (!rows.length) return;
+    const s = el("section", "sec hue", `<h3><span>${t.i + 1}</span><a href="#${t.id}">${esc(t.t)}</a></h3>`); s.style.setProperty("--h", t.h);
+    s.append(qaList(rows.map(x => [x.ask, x.ans, x.lv]))); w.append(s);
+  });
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+
+// ---------- search ----------
+const INDEX = [];
+T.forEach(t => t.s.forEach((sec, si) => {
+  const put = (s, qi) => INDEX.push({ ti: t.i, si, qi, text: plain(s) });
+  put(sec.h);
+  sec.b.forEach(b => {
+    if (b.p) put(b.p); if (b.note) put(b.note); if (b.say) put(b.say); if (b.flow) put(b.flow.join(" → ")); if (b.sub) put(b.sub);
+    (b.ul || b.ol || []).forEach(x => put(x));
+    if (b.terms) b.terms.forEach(([k, v]) => put(k + ": " + v));
+    if (b.tb) b.tb.rows.forEach(r => put(r.join("  ·  ")));
+    if (b.pat) { put(b.pat.t + (b.pat.for ? " (" + b.pat.for + ")" : "") + (b.pat.p ? ": " + b.pat.p : "")); if (b.pat.use) put("Use case: " + b.pat.use); (b.pat.ol || []).forEach(x => put(x)); }
+    if (b.qa) b.qa.forEach(([k, v], i) => put(k + " " + v, i));
+  });
+}));
+function renderSearch(term) {
+  const w = el("div", "wrap"), low = term.toLowerCase();
+  const hits = INDEX.filter(x => x.text.toLowerCase().includes(low));
+  w.append(el("h2", "view", `${hits.length} match${hits.length === 1 ? "" : "es"}`),
+           el("p", "tip", hits.length ? "Tap a result to jump to that section." : "Nothing matches that search. Try a shorter word."));
+  hits.slice(0, 80).forEach(x => {
+    const t = T[x.ti], i = x.text.toLowerCase().indexOf(low), from = Math.max(0, i - 60);
+    const snip = (from ? "…" : "") + esc(x.text.slice(from, i)) + "<mark>" + esc(x.text.slice(i, i + term.length)) + "</mark>" + esc(x.text.slice(i + term.length, i + term.length + 120));
+    const b = el("button", "hit hue", `<small>${esc(t.t)} · ${esc(t.s[x.si].h)}</small>${snip}`); b.style.setProperty("--h", t.h);
+    b.onclick = () => { q.value = ""; pending = x.si; openQ = x.qi ?? -1; location.hash === "#" + t.id ? route() : (location.hash = t.id); };
+    w.append(b);
+  });
+  if (hits.length > 80) w.append(el("p", "tip", `Showing the first 80 of ${hits.length}.`));
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+
+// ---------- routing ----------
+let pending = null, current = null;
+const VIEWS = { "topic-map": renderMap, interview: renderInterview };
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)), t = T.find(x => x.id === id), term = q.value.trim();
+  spy = null;
+  const view = term ? "search" : t ? t.id : VIEWS[id] ? id : "home";
+  if (view === "search") renderSearch(term); else if (t) renderTopic(t, pending); else (VIEWS[view] || renderHome)();
+  stage.dataset.view = view; pending = null; openQ = -1; current = t || null;
+  renderSide(term ? "" : view); showProgress();
+  $("#t-home").classList.toggle("on", view !== "topic-map"); $("#t-bigo").classList.toggle("on", view === "topic-map");
+  $("#bigo").classList.toggle("on", view === "topic-map"); $("#iq").classList.toggle("on", view === "interview");
+  if (t) store.set("microservices-revision-last", t.id);
+}
+addEventListener("hashchange", route);
+q.addEventListener("input", route);
+$("#brand").onclick = () => { q.value = ""; location.hash ? (location.hash = "") : route(); };
+[["#bigo", "topic-map"], ["#iq", "interview"]].forEach(([b, v]) => $(b).onclick = () => { q.value = ""; location.hash = location.hash === "#" + v ? "" : v; });
+
+// ---------- hide answers ----------
+function setRecall(on) {
+  document.body.classList.toggle("recall", on);
+  $$(".hid.shown").forEach(e => e.classList.remove("shown"));
+  $("#recall").classList.toggle("on", on); $("#recall").textContent = on ? "Show answers" : "Hide answers";
+  const t = $("#t-hide"); t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); t.querySelector("span").textContent = on ? "Show" : "Hide";
+}
+$("#recall").onclick = () => setRecall(!document.body.classList.contains("recall"));
+stage.addEventListener("click", e => { if (!document.body.classList.contains("recall")) return;
+  const h = e.target.closest(".hid:not(.shown)"); if (h) h.classList.add("shown"); });
+
+// ---------- theme ----------
+root.dataset.theme = store.get("microservices-revision-theme", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; store.set("microservices-revision-theme", root.dataset.theme); };
+
+// ---------- quiz ----------
+const game = $("#game"), gBody = $("#g-body"), gTopic = $("#g-topic"), cards = $("#cards"), cBody = $("#c-body"), cTopic = $("#c-topic");
+const topicOpts = `<option value="-1">All topics</option>` + T.filter(t => count(t.i)).map(t => `<option value="${t.i}">${String(t.i + 1).padStart(2, "0")} · ${esc(t.t)}</option>`).join("");
+gTopic.innerHTML = cTopic.innerHTML = topicOpts;
+cTopic.insertAdjacentHTML("afterbegin", `<option value="-2">Interview questions only</option>`);
+const poolFor = sel => ITEMS.filter(it => sel === -2 ? it.kind === "qa" : sel < 0 || inTopic(it, sel));
+const ROUND = 10;
+let G = null;
+function startGame() {
+  const pool = shuffle(poolFor(+gTopic.value).filter(it => it.kind !== "qa"));
+  G = { list: pool.slice(0, Math.min(ROUND, pool.length)), i: 0, score: 0, streak: 0, locked: false };
+  ask();
+}
+function options(it) {
+  if (it.wrong) return shuffle([it.right, ...it.wrong]);
+  const same = k => k.toLowerCase() === it.right.toLowerCase();
+  const uniq = list => [...new Set(list.map(x => x.right))].filter(k => !same(k));
+  let near = uniq(ITEMS.filter(x => x.kind === it.kind && x.ti === it.ti));
+  const far = uniq(ITEMS.filter(x => x.kind === it.kind)).filter(k => !near.includes(k));
+  const wrong = [...new Set([...shuffle(near), ...shuffle(far), ...shuffle(uniq(ITEMS.filter(x => x.ti === it.ti && x.kind !== "qa")))])].slice(0, 3);
+  return shuffle([it.right, ...wrong]);
+}
+function ask() {
+  const it = G.list[G.i]; G.locked = false;
+  $("#g-score").textContent = `${G.score}/${G.list.length}`; $("#g-streak").textContent = "🔥 " + G.streak;
+  $("#g-bar").style.setProperty("--w", G.i / G.list.length * 100 + "%");
+  gBody.innerHTML = `<p class="g-kicker">${esc(it.k)} · ${esc(T[it.ti].t)}</p><p class="g-cue${it.cue.length > 70 ? " long" : ""}">${esc(it.cue)}</p><div class="g-opts"></div><div class="g-foot"><p></p></div>`;
+  options(it).forEach((o, i) => { const b = el("button", "", `<kbd>${i + 1}</kbd><span class="q-${it.kind}">${esc(o)}</span>`); b.style.setProperty("--i", i);
+    b.onclick = () => answer(b, o, it); $(".g-opts", gBody).append(b); });
+}
+function answer(btn, o, it) {
+  if (G.locked) return; G.locked = true;
+  const ok = o === it.right; $$(".g-opts button", gBody).forEach(b => { b.disabled = true; if (b.querySelector("span").textContent === it.right) b.classList.add("right"); });
+  if (ok) { G.score++; G.streak++; const r = btn.getBoundingClientRect(); burst(r.left + 40, r.top + r.height / 2, 10);
+            if (G.streak > store.get("microservices-revision-best", 0)) { store.set("microservices-revision-best", G.streak); showProgress(); } }
+  else { btn.classList.add("wrong"); G.streak = 0; }
+  $("#g-score").textContent = `${G.score}/${G.list.length}`; $("#g-streak").textContent = "🔥 " + G.streak;
+  const foot = $(".g-foot", gBody); foot.querySelector("p").innerHTML = ok ? "<b>Correct.</b>" : `The answer is <b>${esc(it.right)}</b>.`;
+  const next = el("button", "btn primary", G.i + 1 < G.list.length ? "Next →" : "See result"); next.onclick = step; foot.append(next); next.focus();
+}
+function step() { ++G.i < G.list.length ? ask() : finish(); }
+function finish() {
+  $("#g-bar").style.setProperty("--w", "100%");
+  const pct = G.score / G.list.length, msg = pct === 1 ? "Perfect round." : pct >= .8 ? "Strong recall." : pct >= .5 ? "Getting there. Revise and retry." : "Read the topic once more, then retry.";
+  gBody.innerHTML = `<div class="g-end"><p class="g-kicker">Round complete</p><div class="big">${G.score}/${G.list.length}</div><p>${msg}</p><button class="btn primary">Play again</button></div>`;
+  $("button", gBody).onclick = startGame;
+  if (pct >= .8) { const r = game.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120, 40); }
+}
+function openGame() { gTopic.value = current && count(current.i) ? current.i : -1; startGame(); game.showModal(); }
+gTopic.onchange = startGame;
+$("#play").onclick = openGame; $("#g-close").onclick = () => game.close();
+
+// ---------- flashcards ----------
+let C = null;
+function startCards() {
+  const list = shuffle(poolFor(+cTopic.value).filter(it => it.kind !== "mcq"));
+  C = { queue: list, total: list.length, known: 0, busy: false }; showCard();
+}
+function showCard() {
+  $("#c-count").textContent = `${C.known}/${C.total}`; $("#c-bar").style.setProperty("--w", C.total ? C.known / C.total * 100 + "%" : "0%");
+  const it = C.queue[0];
+  if (!it) { cBody.innerHTML = `<div class="g-end"><p class="g-kicker">Deck complete</p><div class="big">${C.known}/${C.total}</div><p>Every card sorted into “got it”.</p><button class="btn primary">Go again</button></div>`;
+             $("button", cBody).onclick = startCards; const r = cards.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120, 30); return; }
+  const kick = it.kind === "qa" ? it.k : it.kind === "pat" ? "When do you use it?" : "Define";
+  cBody.innerHTML = `<button class="fc" aria-label="Flip card"><div class="fc-in">
+      <div class="fc-face"><small>${esc(kick)} · ${esc(T[it.ti].t)}</small><b class="${it.front.length > 70 ? "long" : ""}">${esc(it.front)}</b><small>tap to flip</small></div>
+      <div class="fc-face rear"><small>Answer</small><b class="q-${it.kind}${it.back.length > 40 ? " long" : ""}">${esc(it.back)}</b><small>${esc(it.front)}</small></div></div></button>
+    <div class="fc-acts"><button class="btn again">← Again</button><button class="btn got">Got it →</button></div>
+    <p class="fc-tip">Tap the card to flip. Swipe right if you knew it, left to see it again.</p>`;
+  const fc = $(".fc", cBody); let sx = null, dx = 0;
+  $(".again", cBody).onclick = () => rate(false); $(".got", cBody).onclick = () => rate(true);
+  fc.onpointerdown = e => { sx = e.clientX; dx = 0; fc.setPointerCapture && fc.setPointerCapture(e.pointerId); };
+  fc.onpointermove = e => { if (sx == null) return; dx = e.clientX - sx; fc.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; fc.style.opacity = 1 - Math.min(Math.abs(dx) / 320, .6); };
+  fc.onpointerup = fc.onpointercancel = () => { if (sx == null) return; const d = dx; sx = null; fc.style.transform = ""; fc.style.opacity = "";
+    Math.abs(d) > 70 ? rate(d > 0) : Math.abs(d) <= 8 && flip(); };
+}
+function flip() { const fc = $(".fc", cBody); if (!fc) return; fc.classList.toggle("flip"); fc.classList.remove("turn"); void fc.offsetWidth; fc.classList.add("turn"); }
+function rate(knew) {
+  if (C.busy || !C.queue.length) return; C.busy = true;
+  const it = C.queue.shift(); knew ? C.known++ : C.queue.push(it);
+  const fc = $(".fc", cBody); fc.style.transition = "transform .22s, opacity .22s"; fc.style.transform = `translateX(${knew ? 260 : -260}px) rotate(${knew ? 12 : -12}deg)`; fc.style.opacity = 0;
+  setTimeout(() => { C.busy = false; showCard(); }, calm ? 0 : 230);
+}
+function openCards() { cTopic.value = current && count(current.i) ? current.i : -1; startCards(); cards.showModal(); }
+cTopic.onchange = startCards;
+$("#flash").onclick = openCards; $("#c-close").onclick = () => cards.close();
+
+// ---------- bottom tabs (phones) ----------
+$("#t-home").onclick = () => $("#brand").click();
+$("#t-bigo").onclick = () => { q.value = ""; location.hash === "#topic-map" ? route() : (location.hash = "topic-map"); };
+$("#t-cards").onclick = openCards; $("#t-quiz").onclick = openGame; $("#t-hide").onclick = () => $("#recall").click();
+
+// ---------- keys ----------
+addEventListener("keydown", e => {
+  const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if (game.open) { if (!typing && /^[1-4]$/.test(e.key)) { const b = $$(".g-opts button", gBody)[e.key - 1]; if (b && !b.disabled) b.click(); } return; }
+  if (cards.open) { if (typing) return;
+    if (e.key === "ArrowRight") rate(true); else if (e.key === "ArrowLeft") rate(false); else if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } return; }
+  if (e.key === "/" && !typing) { e.preventDefault(); q.focus(); }
+  else if (e.key === "Escape" && e.target === q) { q.value = ""; route(); q.blur(); }
+  else if (!typing && current && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const n = T[current.i + (e.key === "ArrowRight" ? 1 : -1)]; if (n) location.hash = n.id; }
+});
+route();
+</script>
+</body>
+</html>
