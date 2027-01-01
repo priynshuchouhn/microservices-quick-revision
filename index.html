@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Microservices, Kafka &amp; Redis Quick Revision</title>
 <!-- seo:start (search engines, link previews and AI assistants; nothing here is shown on the page) -->
-<meta name="description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.">
+<meta name="description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, 25 trap questions, flashcards and quizzes.">
 <meta name="author" content="Priyanshu Chouhan">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://priynshuchouhn.github.io/microservices-quick-revision/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Revision guides by Priyanshu Chouhan">
 <meta property="og:title" content="Microservices, Kafka &amp; Redis Quick Revision">
-<meta property="og:description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.">
+<meta property="og:description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, 25 trap questions, flashcards and quizzes.">
 <meta property="og:url" content="https://priynshuchouhn.github.io/microservices-quick-revision/">
 <meta property="og:image" content="https://priynshuchouhn.github.io/microservices-quick-revision/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta property="og:image:alt" content="Microservices, Kafka &amp; Redis Quick Revision: 20 topics, 134 interview Q&amp;As, 28 code samples">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Microservices, Kafka &amp; Redis Quick Revision">
-<meta name="twitter:description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.">
+<meta name="twitter:description" content="Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, 25 trap questions, flashcards and quizzes.">
 <meta name="twitter:image" content="https://priynshuchouhn.github.io/microservices-quick-revision/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#page","url":"https://priynshuchouhn.github.io/microservices-quick-revision/","name":"Microservices, Kafka & Redis Quick Revision","description":"Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Revision guide","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":["Microservices","Apache Kafka","Redis","Distributed systems","Backend interview preparation"],"teaches":["From Monolith to Services","Borders & Data Ownership","Sync, Async, REST & gRPC","Timeouts, Retries & Breakers in Code","Saga: a Working Orchestrator","Idempotency & Outbox in SQL","Contracts, Security & Tracing","Kafka: the Core Ideas","Keys, Order & Hot Partitions","Producer & Consumer Settings","Failures, Retry Topics & Schemas","Retention, Compaction & Sizing","Connect, Streams & Design Questions","Redis: Why It Is Fast & Data Types","Expiry, Eviction & Memory","Cache Bugs Interviewers Love","Transactions, Lua & Rate Limits","Distributed Locks","Persistence, Replicas & Cluster","Pub/Sub, Streams & Production Tips"],"author":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"publisher":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"dateModified":"2026-12-29","image":"https://priynshuchouhn.github.io/microservices-quick-revision/og.png","mainEntity":{"@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#list"},"relatedLink":["https://priynshuchouhn.github.io/os-quick-revision/","https://priynshuchouhn.github.io/networks-quick-revision/","https://priynshuchouhn.github.io/dbms-quick-revision/","https://priynshuchouhn.github.io/hr-quick-revision/","https://priynshuchouhn.github.io/testing-quick-revision/","https://priynshuchouhn.github.io/java-quick-revision/","https://priynshuchouhn.github.io/spring-boot-quick-revision/","https://priynshuchouhn.github.io/hld-quick-revision/","https://priynshuchouhn.github.io/lld-quick-revision/","https://priynshuchouhn.github.io/sql-quick-revision/","https://priynshuchouhn.github.io/dsa-quick-revision/"],"isPartOf":{"@type":"WebSite","@id":"https://priynshuchouhn.github.io/#site","url":"https://priynshuchouhn.github.io/","name":"Priyanshu Chouhan"}},{"@type":"ItemList","@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#list","name":"Topics","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"name":"From Monolith to Services","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#splitting","description":"When to split, what to split first, and how to do it without stopping."},{"@type":"ListItem","position":2,"name":"Borders & Data Ownership","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#borders","description":"Bounded contexts, aggregates, and life without joins."},{"@type":"ListItem","position":3,"name":"Sync, Async, REST & gRPC","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#talking","description":"How services talk, and what each choice costs."},{"@type":"ListItem","position":4,"name":"Timeouts, Retries & Breakers in Code","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#failures","description":"Build a circuit breaker, and see how retries can kill a system."},{"@type":"ListItem","position":5,"name":"Saga: a Working Orchestrator","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#sagacode","description":"Steps, compensation, crashes in the middle and stuck sagas."},{"@type":"ListItem","position":6,"name":"Idempotency & Outbox in SQL","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#idempotency","description":"Click twice, pay once. And never lose an event."},{"@type":"ListItem","position":7,"name":"Contracts, Security & Tracing","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#running","description":"Release alone, trust nobody, and follow one request everywhere."},{"@type":"ListItem","position":8,"name":"Kafka: the Core Ideas","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkacore","description":"A log, not a queue. Topics, partitions, offsets and groups."},{"@type":"ListItem","position":9,"name":"Keys, Order & Hot Partitions","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkakeys","description":"Which partition does it go to, and what if one gets too much?"},{"@type":"ListItem","position":10,"name":"Producer & Consumer Settings","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaclients","description":"The handful of settings worth knowing by name."},{"@type":"ListItem","position":11,"name":"Failures, Retry Topics & Schemas","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaretry","description":"One bad record must not stop the line."},{"@type":"ListItem","position":12,"name":"Retention, Compaction & Sizing","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkasizing","description":"How long, how much, how many partitions, and what lag means."},{"@type":"ListItem","position":13,"name":"Connect, Streams & Design Questions","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkatools","description":"What is around Kafka, and the scenarios you may be given."},{"@type":"ListItem","position":14,"name":"Redis: Why It Is Fast & Data Types","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#rediscore","description":"One thread, all in memory, and the right type for each job."},{"@type":"ListItem","position":15,"name":"Expiry, Eviction & Memory","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisexpiry","description":"What happens at the end of a TTL, and when memory is full."},{"@type":"ListItem","position":16,"name":"Cache Bugs Interviewers Love","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#rediscache","description":"Stale data, stampedes, hot keys and big keys."},{"@type":"ListItem","position":17,"name":"Transactions, Lua & Rate Limits","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisatomic","description":"Several commands as one, and a rate limiter that is correct."},{"@type":"ListItem","position":18,"name":"Distributed Locks","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redislock","description":"SET NX, a safe unlock, and why a lock alone is not enough."},{"@type":"ListItem","position":19,"name":"Persistence, Replicas & Cluster","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisha","description":"RDB, AOF, Sentinel, hash slots and what you can lose."},{"@type":"ListItem","position":20,"name":"Pub/Sub, Streams & Production Tips","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisops","description":"Messages in Redis, and commands that can stop your site."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://priynshuchouhn.github.io/"},{"@type":"ListItem","position":2,"name":"Microservices, Kafka & Redis Quick Revision","item":"https://priynshuchouhn.github.io/microservices-quick-revision/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#page","url":"https://priynshuchouhn.github.io/microservices-quick-revision/","name":"Microservices, Kafka & Redis Quick Revision","description":"Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, 25 trap questions, flashcards and quizzes.","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Revision guide","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":["Microservices","Apache Kafka","Redis","Distributed systems","Backend interview preparation"],"teaches":["From Monolith to Services","Borders & Data Ownership","Sync, Async, REST & gRPC","Timeouts, Retries & Breakers in Code","Saga: a Working Orchestrator","Idempotency & Outbox in SQL","Contracts, Security & Tracing","Kafka: the Core Ideas","Keys, Order & Hot Partitions","Producer & Consumer Settings","Failures, Retry Topics & Schemas","Retention, Compaction & Sizing","Connect, Streams & Design Questions","Redis: Why It Is Fast & Data Types","Expiry, Eviction & Memory","Cache Bugs Interviewers Love","Transactions, Lua & Rate Limits","Distributed Locks","Persistence, Replicas & Cluster","Pub/Sub, Streams & Production Tips"],"author":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"publisher":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"dateModified":"2026-12-29","image":"https://priynshuchouhn.github.io/microservices-quick-revision/og.png","mainEntity":{"@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#list"},"relatedLink":["https://priynshuchouhn.github.io/os-quick-revision/","https://priynshuchouhn.github.io/networks-quick-revision/","https://priynshuchouhn.github.io/dbms-quick-revision/","https://priynshuchouhn.github.io/hr-quick-revision/","https://priynshuchouhn.github.io/testing-quick-revision/","https://priynshuchouhn.github.io/java-quick-revision/","https://priynshuchouhn.github.io/spring-boot-quick-revision/","https://priynshuchouhn.github.io/hld-quick-revision/","https://priynshuchouhn.github.io/lld-quick-revision/","https://priynshuchouhn.github.io/sql-quick-revision/","https://priynshuchouhn.github.io/dsa-quick-revision/"],"isPartOf":{"@type":"WebSite","@id":"https://priynshuchouhn.github.io/#site","url":"https://priynshuchouhn.github.io/","name":"Priyanshu Chouhan"}},{"@type":"ItemList","@id":"https://priynshuchouhn.github.io/microservices-quick-revision/#list","name":"Topics","numberOfItems":20,"itemListElement":[{"@type":"ListItem","position":1,"name":"From Monolith to Services","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#splitting","description":"When to split, what to split first, and how to do it without stopping."},{"@type":"ListItem","position":2,"name":"Borders & Data Ownership","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#borders","description":"Bounded contexts, aggregates, and life without joins."},{"@type":"ListItem","position":3,"name":"Sync, Async, REST & gRPC","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#talking","description":"How services talk, and what each choice costs."},{"@type":"ListItem","position":4,"name":"Timeouts, Retries & Breakers in Code","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#failures","description":"Build a circuit breaker, and see how retries can kill a system."},{"@type":"ListItem","position":5,"name":"Saga: a Working Orchestrator","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#sagacode","description":"Steps, compensation, crashes in the middle and stuck sagas."},{"@type":"ListItem","position":6,"name":"Idempotency & Outbox in SQL","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#idempotency","description":"Click twice, pay once. And never lose an event."},{"@type":"ListItem","position":7,"name":"Contracts, Security & Tracing","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#running","description":"Release alone, trust nobody, and follow one request everywhere."},{"@type":"ListItem","position":8,"name":"Kafka: the Core Ideas","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkacore","description":"A log, not a queue. Topics, partitions, offsets and groups."},{"@type":"ListItem","position":9,"name":"Keys, Order & Hot Partitions","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkakeys","description":"Which partition does it go to, and what if one gets too much?"},{"@type":"ListItem","position":10,"name":"Producer & Consumer Settings","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaclients","description":"The handful of settings worth knowing by name."},{"@type":"ListItem","position":11,"name":"Failures, Retry Topics & Schemas","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaretry","description":"One bad record must not stop the line."},{"@type":"ListItem","position":12,"name":"Retention, Compaction & Sizing","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkasizing","description":"How long, how much, how many partitions, and what lag means."},{"@type":"ListItem","position":13,"name":"Connect, Streams & Design Questions","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#kafkatools","description":"What is around Kafka, and the scenarios you may be given."},{"@type":"ListItem","position":14,"name":"Redis: Why It Is Fast & Data Types","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#rediscore","description":"One thread, all in memory, and the right type for each job."},{"@type":"ListItem","position":15,"name":"Expiry, Eviction & Memory","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisexpiry","description":"What happens at the end of a TTL, and when memory is full."},{"@type":"ListItem","position":16,"name":"Cache Bugs Interviewers Love","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#rediscache","description":"Stale data, stampedes, hot keys and big keys."},{"@type":"ListItem","position":17,"name":"Transactions, Lua & Rate Limits","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisatomic","description":"Several commands as one, and a rate limiter that is correct."},{"@type":"ListItem","position":18,"name":"Distributed Locks","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redislock","description":"SET NX, a safe unlock, and why a lock alone is not enough."},{"@type":"ListItem","position":19,"name":"Persistence, Replicas & Cluster","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisha","description":"RDB, AOF, Sentinel, hash slots and what you can lose."},{"@type":"ListItem","position":20,"name":"Pub/Sub, Streams & Production Tips","url":"https://priynshuchouhn.github.io/microservices-quick-revision/#redisops","description":"Messages in Redis, and commands that can stop your site."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://priynshuchouhn.github.io/"},{"@type":"ListItem","position":2,"name":"Microservices, Kafka & Redis Quick Revision","item":"https://priynshuchouhn.github.io/microservices-quick-revision/"}]}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,7 +227,18 @@
   .qa summary:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
   .sec .qa p { margin: 0; padding: 0 14px 13px 34px; }
   @media (min-width: 901px) and (max-width: 1480px) { #bigo, #iq { display: none; } }   /* the sidebar has both links */
-  .jump { display: inline-flex; margin: 0 0 16px; }
+  .jump { display: inline-flex; margin: 0 8px 16px 0; }
+  /* guess the output */
+  .pzs { display: grid; gap: 22px; } .pz { min-width: 0; }
+  .pz-o { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+  .pz-o button { min-height: 44px; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--ink); font: 500 13.5px/1.5 var(--mono); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
+  .pz-o button[data-say] { font-family: var(--sans); font-size: 14.5px; }
+  .pz-o button:not(:disabled):hover { border-color: var(--c); } .pz-o button:disabled { cursor: default; color: var(--soft); }
+  .pz-o .right:disabled { border-color: var(--easy); background: color-mix(in srgb, var(--easy) 14%, var(--paper)); color: var(--ink); font-weight: 650; } .pz-o .right::after { content: " ✓"; }
+  .pz-o .wrong:disabled { border-color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, var(--paper)); color: var(--ink); } .pz-o .wrong::after { content: " ✕"; }
+  .pz-a p { margin: 10px 2px 0; }
+  .pz-score { min-height: 24px; margin: 0 0 4px; } .pz-score button { padding: 0 4px; border: 0; background: none; color: var(--blue); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .pz .pz-q { margin: 0 2px 10px; font-size: 15.5px; line-height: 1.5; font-weight: 650; }
   .sec code, .hit code { overflow-wrap: anywhere; }
   .tile .adv { align-self: flex-start; font: 700 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; opacity: .85; }
   .g-opts .q-ann, .g-opts .q-set, .g-opts .q-act, .g-opts .q-sec { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: pre-wrap; word-break: break-word; text-align: left; }
@@ -516,7 +527,7 @@
 <!-- seo:noscript:start (read by crawlers and assistants that do not run scripts; hidden in a normal browser) -->
 <noscript>
   <h1>Microservices, Kafka &amp; Redis Quick Revision</h1>
-  <p>Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, flashcards and quizzes.</p>
+  <p>Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2: 20 topics from sagas and retries to partitions, consumer lag, cache bugs and locks, 134 interview questions, 25 trap questions, flashcards and quizzes.</p>
   <h2>Topics</h2>
   <ul><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#splitting">From Monolith to Services</a>: When to split, what to split first, and how to do it without stopping.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#borders">Borders &amp; Data Ownership</a>: Bounded contexts, aggregates, and life without joins.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#talking">Sync, Async, REST &amp; gRPC</a>: How services talk, and what each choice costs.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#failures">Timeouts, Retries &amp; Breakers in Code</a>: Build a circuit breaker, and see how retries can kill a system.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#sagacode">Saga: a Working Orchestrator</a>: Steps, compensation, crashes in the middle and stuck sagas.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#idempotency">Idempotency &amp; Outbox in SQL</a>: Click twice, pay once. And never lose an event.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#running">Contracts, Security &amp; Tracing</a>: Release alone, trust nobody, and follow one request everywhere.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkacore">Kafka: the Core Ideas</a>: A log, not a queue. Topics, partitions, offsets and groups.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkakeys">Keys, Order &amp; Hot Partitions</a>: Which partition does it go to, and what if one gets too much?</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaclients">Producer &amp; Consumer Settings</a>: The handful of settings worth knowing by name.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkaretry">Failures, Retry Topics &amp; Schemas</a>: One bad record must not stop the line.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkasizing">Retention, Compaction &amp; Sizing</a>: How long, how much, how many partitions, and what lag means.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#kafkatools">Connect, Streams &amp; Design Questions</a>: What is around Kafka, and the scenarios you may be given.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#rediscore">Redis: Why It Is Fast &amp; Data Types</a>: One thread, all in memory, and the right type for each job.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisexpiry">Expiry, Eviction &amp; Memory</a>: What happens at the end of a TTL, and when memory is full.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#rediscache">Cache Bugs Interviewers Love</a>: Stale data, stampedes, hot keys and big keys.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisatomic">Transactions, Lua &amp; Rate Limits</a>: Several commands as one, and a rate limiter that is correct.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redislock">Distributed Locks</a>: SET NX, a safe unlock, and why a lock alone is not enough.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisha">Persistence, Replicas &amp; Cluster</a>: RDB, AOF, Sentinel, hash slots and what you can lose.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/#redisops">Pub/Sub, Streams &amp; Production Tips</a>: Messages in Redis, and commands that can stop your site.</li></ul>
   <h2>Related pages</h2>
@@ -1161,6 +1172,15 @@ public static void main(String[] args) {
       ["Show orders live on a dashboard", "Events, a streaming count per window, push by WebSocket"],
       ["Keep search in sync with the database", "Debezium, Kafka, an indexer that overwrites by ID and checks the version"],
       ["Delay a message by 30 minutes", "Kafka has no such feature. Save it in a table with a due time and let a job publish it"] ] } } ] },
+  { h: "Versions that work together", b: [
+    { tb: { hd: ["Kafka", "Java for brokers", "Java for clients", "ZooKeeper"], rows: [
+      ["**Kafka 3.9**", "8 and later", "8 and later", "Still possible"],
+      ["**Kafka 4.0 and later**", "17 and later", "11 and later", "Removed, only KRaft"]] } },
+    { tb: { hd: ["Spring Boot", "Spring Kafka", "Kafka client"], rows: [
+      ["Boot 2.7", "2.8", "3.1"],
+      ["Boot 3.5", "3.3", "3.9"],
+      ["Boot 4.2", "4.2", "4.4"]] } },
+    { note: "Client and broker need not have the same version. But a Kafka 4 broker refuses clients older than 2.1, so upgrade those first." } ] },
   { h: "Interview questions", b: [ { qa: [
     ["Kafka Connect vs your own consumer?", "Connect for moving data between known systems without logic. Your own code when there are business rules."],
     ["Kafka Streams vs a plain consumer?", "Streams gives you joins, windows and saved state. For “read a record, call a service” a plain consumer is simpler.", 2],
@@ -1487,6 +1507,49 @@ const MAP = [
 
 const TITLES = {"hld#cachefail": "When Caches Fail & Redis", "hld#caching": "Caching Patterns", "hld#delivery": "Delivery, Retries & Outbox", "hld#edge": "CDN, Proxies & API Gateway", "hld#microservices": "Microservices", "hld#observability": "Observability & SLOs", "hld#resilience": "Resilience & Rate Limiting", "hld#sagas": "Sagas, CQRS & Event Sourcing", "java#kafkadeep": "Kafka: Replicas, Rebalances, Transactions", "java#rabbitmq": "RabbitMQ", "spring-boot#background": "Caching, Async & HTTP Clients", "spring-boot#cloud": "Spring Cloud: Many Services", "spring-boot#kafka": "Kafka in Code"};   // topic names in the other guides
 // ---------- helpers ----------
+// trap questions: [topic, group, title, code, right answer, why, ...wrong answers]
+const OUTPUT = [
+["idempotency", "Calls between services", "A payment request times out. Was the customer charged?", "", "You cannot know", "The request or only the answer may have been lost. Send the same **idempotency key** again, so that a second charge is impossible.", "No, a timeout means failure", "Yes, always", "Only if it was a POST"],
+["failures", "Calls between services", "A calls B, B calls C. Each one tries 3 times. C is down. How many calls does C get for one user request?", "", "9", "3 × 3. Retries multiply at each level and hit a service that is already weak. Retry at one level only, with growing pauses.", "3", "6", "1"],
+["failures", "Calls between services", "A page calls 10 services, each up 99.9% of the time. All are needed. How often does the page work?", "", "About 99%", "0.999 to the power of 10 is about 0.990. Every service you must wait for makes you weaker.", "99.9%", "99.99%", "90%"],
+["failures", "Calls between services", "B is slow, not down. A has 50 threads and no timeout. What happens to A?", "", "A stops answering too", "All 50 threads end up waiting for B. Set timeouts, and give each dependency its own small pool.", "A returns errors quickly", "Nothing", "A starts more threads without limit"],
+["failures", "Calls between services", "A circuit breaker is open. What does the next call do?", "", "It fails at once, without calling the service", "That gives the service time to recover. After a pause, a few test calls decide whether to close it again.", "It waits until the service is back", "It is retried 3 times", "It goes to another region"],
+["sagacode", "Calls between services", "In a saga, the payment worked, but there is no stock. What now?", "", "Run a refund as a new step", "The payment is already committed in another database, so nobody can roll it back. You undo it with a **compensating** action.", "Roll back all the databases", "Ignore it", "Lock the payment table"],
+["sagacode", "Calls between services", "You save the order and then publish to Kafka. The app crashes between the two. What is the result?", "", "An order that nobody hears about", "These are two systems and no shared transaction. Use an **outbox** table: write the event in the same transaction, and publish it later.", "Both are rolled back", "The event is sent twice", "Kafka reads the order from the database"],
+["borders", "Calls between services", "Two services read and write the same table. What is the main problem?", "", "You cannot change the table without breaking the other", "They look separate, but must be changed and released together. That is a **distributed monolith**.", "It is too slow", "The database does not allow it", "There is none"],
+
+["kafkacore", "Kafka", "A topic has 3 partitions. You start 5 consumers in one group. How many get messages?", "", "3", "Each partition goes to only one consumer of the group. The other two wait as a reserve.", "5", "1", "15"],
+["kafkacore", "Kafka", "A topic has 3 partitions, and 2 different groups read it. How often is a message delivered?", "", "Once to each group", "Groups do not know about each other. Inside a group, one consumer gets it.", "Once in total", "3 times", "6 times"],
+["kafkakeys", "Kafka", "You send messages A and B with different keys. Will they be read in that order?", "", "Not guaranteed", "Order exists only inside one partition. Give both the same key, such as the order id.", "Yes, always", "Yes, if sent by one producer", "Yes, if there is one consumer"],
+["kafkakeys", "Kafka", "You raise a topic from 3 to 6 partitions. What happens to key “user-7”?", "", "It may go to another partition", "The partition is the hash of the key modulo the **number** of partitions. Old messages stay, so the order for that user can break.", "It stays where it was", "Its old messages move too", "It is refused"],
+["kafkaclients", "Kafka", "A consumer handles a message and crashes before it commits the offset. What happens?", "", "The message is handled again", "This is **at-least-once** delivery. Make the handler safe to repeat, for example by storing the ids already handled.", "The message is lost", "It is skipped", "It moves to the dead letter topic"],
+["kafkaclients", "Kafka", "A consumer commits the offset first, then crashes before handling the message. What happens?", "", "The message is lost for this group", "Kafka believes that it is done. This is **at-most-once**. Commit after the work.", "It is handled again", "It is handled twice", "Kafka notices and sends it again"],
+["kafkaclients", "Kafka", "Handling one batch takes longer than max.poll.interval.ms. What does Kafka do?", "", "Gives the partitions to another consumer", "It thinks that the consumer is stuck. The batch is then read again elsewhere. Take fewer messages at a time, or raise the limit.", "Waits", "Deletes the batch", "Stops the topic"],
+["kafkaretry", "Kafka", "One message always throws, and you retry it for ever. What happens to the rest of its partition?", "", "It waits behind that message", "This is a **poison pill**. After a few tries, move the message to a dead letter topic.", "It is read by another consumer", "It is skipped", "Nothing changes"],
+["kafkasizing", "Kafka", "The replication factor is 3, min.insync.replicas is 2 and acks=all. Two brokers go down. Can you still write?", "", "No, writes fail", "Only one copy is left, and two are demanded. With one broker down it would still work.", "Yes", "Yes, but more slowly", "Only without keys"],
+
+["redisexpiry", "Redis", "A key that expires",
+`SET token abc EX 60
+SET token xyz
+TTL token`, "-1", "A plain `SET` removes the expiry, so the key now stays for ever. Use `SET token xyz KEEPTTL`. A missing key would give -2.", "60", "0", "-2"],
+["redisatomic", "Redis", "Counting a key that does not exist",
+`INCR visits
+INCR visits
+GET visits`, "\"2\"", "A missing key counts as 0. `INCR` is one step, so two clients never lose an update. Reading, adding and writing back in the app can.", "(nil)", "\"1\"", "An error"],
+["redisatomic", "Redis", "An error in a transaction",
+`SET name asha
+MULTI
+SET a 1
+INCR name
+SET b 2
+EXEC
+GET b`, "\"2\"", "`INCR` fails because `asha` is not a number, but the others still run. Redis has **no rollback**.", "(nil)", "\"1\"", "An error"],
+["redislock", "Redis", "A lock expires after 10 seconds, but the work takes 15. What can happen?", "", "Two workers run at once", "The second one gets the lock at second 10. Then the first finishes and may delete a lock that is not its own. Store a random value, and delete only if it is still yours.", "The work is stopped at 10 seconds", "The lock is extended by itself", "Redis returns an error"],
+["rediscache", "Redis", "A popular key expires, and 1,000 requests arrive in that second. What does the database see?", "", "Up to 1,000 equal queries", "This is a **cache stampede**. Let one request refill the key while the others wait, or refresh it before it expires.", "1 query", "No queries", "1,000 errors"],
+["rediscache", "Redis", "People ask for a product id that does not exist, again and again. Does the cache help?", "", "No, every request reaches the database", "There is nothing to store. This is **cache penetration**. Store “not found” for a short time, or use a Bloom filter.", "Yes, after the first request", "Yes, always", "Only with LRU"],
+["redisha", "Redis", "The main Redis server confirms a write and crashes before copying it to the replica. Is the write safe?", "", "No, it can be lost", "Copying happens **after** the answer. Do not keep the only copy of a payment there.", "Yes, always", "Yes, with Sentinel", "Yes, in a cluster"],
+["redisops", "Redis", "Someone runs KEYS * on a production server with 50 million keys. What happens to everyone else?", "", "They wait until it ends", "Redis runs commands one at a time. Use `SCAN`, which goes in small steps.", "Nothing", "They get old data", "They are sent to a replica"],
+];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -1525,6 +1588,8 @@ function hl(src, lang) {
   return out + esc(src.slice(last));
 }
 // ---------- study items (drive the quiz and the flashcards) ----------
+OUTPUT.forEach((x, i) => { x.n = i; const t = T.find(t => t.id === x[0]), last = t.s.at(-1);       // also the last section of their topic
+  if (last.h === "Trap questions") last.b[0].puz.push(x); else t.s.push({ h: "Trap questions", b: [{ puz: [x] }] }); });
 const ITEMS = [], seen = new Set();
 function add(it) { const k = [it.ti, it.kind, it.cue, it.right].join("|"); if (!seen.has(k)) { seen.add(k); ITEMS.push(it); } }
 const QA = [];                                        // rows for the interview page
@@ -1588,7 +1653,47 @@ function table(tb) {
 }
 const flowFig = (steps, cap) => el("figure", "flow", `<ol>${steps.map(x => `<li><span>${md(x)}</span></li>`).join("")}</ol>` + (cap ? `<figcaption>${md(cap)}</figcaption>` : ""));
 const sayFig = b => el("figure", "say" + (b.bad ? " bad" : ""), `<figcaption>${esc(b.cap || (b.bad ? "Weak answer" : "Sample answer"))}</figcaption><blockquote class="hid">${md(b.say)}</blockquote>`);
+let picks = store.get("microservices-revision-output", {});           // title of the puzzle -> the answer you chose
+function puzzles(list) {
+  const w = el("div", "pzs");
+  list.forEach(x => {
+    const [, , title, code, right, why, ...wrong] = x, a = el("article", "pz"), all = [right, ...wrong], turn = (x.n * 7 + title.length) % all.length;
+    const opts = [...all.slice(turn), ...all.slice(0, turn)], box = el("div", "pz-o"), end = el("div", "pz-a"); end.setAttribute("role", "status");
+    box.setAttribute("role", "group"); box.setAttribute("aria-label", code ? "Choose the answer" : title);
+    const show = () => {
+      const p = picks[title], known = all.includes(p); a.classList.toggle("solved", known);
+      [...box.children].forEach((b, i) => { b.disabled = known; b.className = !known ? "" : opts[i] === right ? "right" : opts[i] === p ? "wrong" : ""; });
+      end.innerHTML = known ? `<p><b>${p === right ? "Correct." : "Not quite."}</b> ${md(why)}</p>` : "";
+    };
+    opts.forEach(o => { const b = el("button", !code || /^(Does not|Throws|Fails with|Runs|\((prints|no rows))[^\n]*$/.test(o) ? "say" : "", esc(o)); b.type = "button"; if (b.className) b.dataset.say = "";
+      b.onclick = () => { picks[title] = o; store.set("microservices-revision-output", picks); show(); tally();
+        if (o === right) { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); } }; box.append(b); });
+    const f = code ? codeFig(code, title, "redis") : el("h4", "pz-q", md(title)); if (code) f.querySelector("pre").classList.remove("hid");
+    a.append(f, box, end); show(); w.append(a);
+  });
+  return w;
+}
+function tally() {
+  const p = $("#pz-score"); if (!p) return; const tried = OUTPUT.filter(x => x.slice(4).includes(picks[x[2]])), good = tried.filter(x => picks[x[2]] === x[4]).length;
+  p.innerHTML = tried.length ? `<b>${good} right</b> out of ${tried.length} tried. <button type="button">Start again</button>` : "";
+  const b = p.querySelector("button"); if (b) b.onclick = () => { picks = {}; store.set("microservices-revision-output", picks); renderOutput(); };
+}
+let kind = "All";
+function renderOutput() {
+  const w = el("div", "wrap"), kinds = [...new Set(OUTPUT.map(x => x[1]))], f = el("div", "filter");
+  w.append(el("h2", "view", "Trap questions"), el("p", "tip", `${OUTPUT.length} questions that interviewers use as traps. Decide first, then tap your answer.`));
+  ["All", ...kinds].forEach(k => { const b = el("button", k === kind ? "on" : "", `${esc(k)} ${k === "All" ? OUTPUT.length : OUTPUT.filter(x => x[1] === k).length}`); b.onclick = () => { kind = k; renderOutput(); }; f.append(b); });
+  w.append(f, Object.assign(el("p", "pz-score"), { id: "pz-score" }));
+  kinds.filter(k => kind === "All" || k === kind).forEach((k, i) => {
+    const rows = OUTPUT.filter(x => x[1] === k), s = el("section", "sec hue", `<h3><span>${kinds.indexOf(k) + 1}</span>${esc(k)}</h3>`); s.style.setProperty("--h", (212 + kinds.indexOf(k) * 47) % 360);
+    s.append(puzzles(rows)); w.append(s);
+  });
+  w.insertAdjacentHTML("beforeend", CREDIT);
+  const keep = stage.dataset.view === "output" ? stage.scrollTop : 0;
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = keep; tally();
+}
 function block(b) {
+  if (b.puz) return puzzles(b.puz);
   if (b.flow) return flowFig(b.flow, b.cap);
   if (b.say) return sayFig(b);
   if (b.p) return el("p", "", md(b.p));
@@ -1616,7 +1721,8 @@ const CREDIT = `<p class="credit">Designed by Priyanshu Chouhan</p><p class="cre
 function renderSide(cur) {
   side.innerHTML = `<a href="#" class="plain${cur === "home" ? " on" : ""}"><span class="no">▦</span>All topics</a>
     <a href="#topic-map" class="plain${cur === "topic-map" ? " on" : ""}"><span class="no">→</span>Topic map</a>
-    <a href="#interview" class="plain${cur === "interview" ? " on" : ""}"><span class="no">Q</span>Interview Q&amp;A</a><hr>` +
+    <a href="#interview" class="plain${cur === "interview" ? " on" : ""}"><span class="no">Q</span>Interview Q&amp;A</a>
+    <a href="#output" class="plain${cur === "output" ? " on" : ""}"><span class="no">?</span>Trap questions</a><hr>` +
     T.map(t => `${t.g ? `<p class="lbl">${t.g}</p>` : ""}<a href="#${t.id}" class="hue${cur === t.id ? " on" : ""}" style="--h:${t.h}" data-topic="${t.id}">
       <span class="no">${String(t.i + 1).padStart(2, "0")}</span>${esc(t.t)}<span class="tk">✓</span></a>`).join("");
   const on = $("a.on", side); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
@@ -1624,7 +1730,8 @@ function renderSide(cur) {
 function renderHome() {
   const w = el("div", "wrap"); w.style.maxWidth = "1100px";
   w.append(el("p", "tip", "Pick a topic to revise it, then answer its interview questions out loud before opening them. Tick the circle once the topic sticks. <b>Hide answers</b> blurs every definition and code block so you can test yourself first. Questions tagged <b>SDE-2</b> go deeper: for SDE-1, know the others first. In the code, <b>// →</b> or <b># →</b> shows what a line gives back."),
-    Object.assign(el("a", "btn jump", `${QA.length} interview questions →`), { href: "#interview" }));
+    Object.assign(el("a", "btn jump", `${QA.length} interview questions →`), { href: "#interview" }),
+    Object.assign(el("a", "btn jump", `${OUTPUT.length} trap questions →`), { href: "#output" }));
   const g = el("div", "grid");
   T.forEach(t => {
     const a = el("a", "tile hue"); a.href = "#" + t.id; a.dataset.topic = t.id; a.style.cssText = `--h:${t.h};--i:${t.i}`;
@@ -1695,7 +1802,8 @@ function renderMap() {
 let level = "all";
 function renderInterview() {
   const w = el("div", "wrap");
-  w.append(el("h2", "view", "Interview questions"), el("p", "tip", `${QA.length} questions. Say your answer out loud first, then tap to compare.`));
+  w.append(el("h2", "view", "Interview questions"), el("p", "tip", `${QA.length} questions. Say your answer out loud first, then tap to compare.`),
+    Object.assign(el("a", "btn jump", `${OUTPUT.length} trap questions →`), { href: "#output" }));
   const lv = { all: x => true, one: x => !x.lv, two: x => x.lv }, f = el("div", "filter");
   [["all", "All"], ["one", "SDE-1"], ["two", "SDE-2"]].forEach(([k, label]) => { const b = el("button", k === level ? "on" : "", `${label} ${QA.filter(lv[k]).length}`); b.onclick = () => { level = k; renderInterview(); }; f.append(b); });
   w.append(f);
@@ -1719,6 +1827,7 @@ T.forEach(t => t.s.forEach((sec, si) => {
     if (b.tb) b.tb.rows.forEach(r => put(r.join("  ·  ")));
     if (b.pat) { put(b.pat.t + (b.pat.for ? " (" + b.pat.for + ")" : "") + (b.pat.p ? ": " + b.pat.p : "")); if (b.pat.use) put("Use case: " + b.pat.use); (b.pat.ol || []).forEach(x => put(x)); }
     if (b.qa) b.qa.forEach(([k, v], i) => put(k + " " + v, i));
+    if (b.puz) b.puz.forEach(x => put(x[2] + (x[3] ? ": " + x[3].replace(/\s+/g, " ") : "")));
   });
 }));
 function renderSearch(term) {
@@ -1739,7 +1848,7 @@ function renderSearch(term) {
 
 // ---------- routing ----------
 let pending = null, current = null;
-const VIEWS = { "topic-map": renderMap, interview: renderInterview };
+const VIEWS = { "topic-map": renderMap, interview: renderInterview, output: renderOutput };
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)), t = T.find(x => x.id === id), term = q.value.trim();
   spy = null;
@@ -2070,7 +2179,7 @@ route();
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === "button") e.type = "button"; return e; };
   const svg = d => { const t = document.createElement("template"); t.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; return t.content.firstChild; };
   const TICK = "M5 12.500l4.500 4.500L19 7.500", DOWN = "M6 9l6 6 6-6", SLIDERS = "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5", CLOSE = "M6 6l12 12M18 6L6 18";
-  const NAMES = { interview: "Level", "topic-map": "Show", problems: "Topic", bigo: "Growth", "syntax-table": "Type", "annotation-table": "Group" };
+  const NAMES = { interview: "Level", output: "Topic", "topic-map": "Show", problems: "Topic", bigo: "Growth", "syntax-table": "Type", "annotation-table": "Group" };
   const MORE = { "Hide patterns": "Guess the pattern before you see it", "Free only": "Leave out LeetCode Premium questions" };
   const phone = matchMedia("(max-width: 720px)");
 
